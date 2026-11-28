@@ -2404,6 +2404,102 @@ const THEMES = {
     muted:'#4e5250',
     title:'#ffffff', subtitle:'#eef6ee', char:'#f9c896'
   },
+  // 목련: 크림빛 꽃잎과 자줏빛 꽃받침, 본문 글자는 순검정
+  Magnolia: {
+    outerBg:'#ece3ec', card:'#fffefb', text:'#000000',
+    hl:'#f1e6d0', hl2:'#e2cbe4',
+    accent:'#7a3f7a', accentText:'#ffffff',
+    muted:'#655a64',
+    title:'#fffdf8', subtitle:'#f6eff5', char:'#e9cdea'
+  },
+  // 아네모네: 보라 꽃잎과 검은 꽃술, 본문 글자는 순검정
+  Anemone: {
+    outerBg:'#ddd0ea', card:'#ffffff', text:'#000000',
+    hl:'#c9b4e6', hl2:'#f2eef0',
+    accent:'#111111', accentText:'#ffffff',
+    muted:'#5c5868',
+    title:'#ffffff', subtitle:'#f1ecf6', char:'#d6c6ee'
+  },
+  // 시어서커: 오돌토돌한 파랑·흰 줄무늬 여름 원단, 본문 글자는 순검정
+  Seersucker: {
+    outerBg:'#b9d2ec', card:'#ffffff', text:'#000000',
+    hl:'#a9c7ea', hl2:'#f6efe2',
+    accent:'#2f5d8f', accentText:'#ffffff',
+    muted:'#4f5d6c',
+    title:'#ffffff', subtitle:'#e6eff9', char:'#d6e6f6'
+  },
+  // 트위드: 헤링본 트위드의 회갈색 섞인 실, 본문 글자는 순검정
+  Tweed: {
+    outerBg:'#a79e92', card:'#fbf9f6', text:'#000000',
+    hl:'#d8cfc2', hl2:'#e4dde6',
+    accent:'#4e4038', accentText:'#f3ede4',
+    muted:'#5c554c',
+    title:'#fdfbf8', subtitle:'#ece7e0', char:'#dccfbf'
+  },
+  // 양은 도시락: 은빛 양은 뚜껑과 계란말이, 김치, 본문 글자는 순검정
+  'Lunch Box': {
+    outerBg:'#c9ccce', card:'#fdfdfc', text:'#000000',
+    hl:'#fbe07a', hl2:'#f4c2b4',
+    accent:'#8a2a1e', accentText:'#ffffff',
+    muted:'#585c60',
+    title:'#ffffff', subtitle:'#eef0f1', char:'#fbe07a'
+  },
+  // 검은 고양이: 까만 털과 노란 눈, 흰 종이 위 발자국, 본문 글자는 순검정
+  'Black Cat': {
+    outerBg:'#0a0a0a', card:'#fdfdfb', text:'#000000',
+    hl:'#e6ec7a', hl2:'#e4e4e0',
+    accent:'#1a1a1a', accentText:'#e6ec7a',
+    muted:'#58564f',
+    title:'#ffffff', subtitle:'#e8e8e4', char:'#e6ec7a'
+  },
+  // 영사기: 어두운 극장과 스크린에 비친 빛, 본문 글자는 순검정
+  Projector: {
+    outerBg:'#15130f', card:'#f6f1e4', text:'#000000',
+    hl:'#e9d9a8', hl2:'#dcd8d0',
+    accent:'#2a2620', accentText:'#f3e3b0',
+    muted:'#5e584c',
+    title:'#ffffff', subtitle:'#e8e0cc', char:'#f3d68a'
+  },
+  // 네모필라: 하늘색 꽃잎과 흰 꽃심, 본문 글자는 순검정
+  Nemophila: {
+    outerBg:'#d4def8', card:'#fbfcff', text:'#000000',
+    hl:'#b8cbf4', hl2:'#f6f2dc',
+    accent:'#2a5ab0', accentText:'#ffffff',
+    muted:'#56607a',
+    title:'#ffffff', subtitle:'#e8eefc', char:'#c9d8fa'
+  },
+  // 부활절 달걀: 파스텔 물감으로 칠한 달걀, 본문 글자는 순검정
+  'Easter Egg': {
+    outerBg:'#cfd6f8', card:'#fffef8', text:'#000000',
+    hl:'#fbd5e2', hl2:'#fdf0b0',
+    accent:'#6a4cc0', accentText:'#ffffff',
+    muted:'#5e5a7a',
+    title:'#ffffff', subtitle:'#eef0fd', char:'#fbd5e2'
+  },
+  // 루핀: 들판에 솟은 청보라 꽃대와 은빛 잎, 본문 글자는 순검정
+  Lupine: {
+    outerBg:'#a8acdc', card:'#fafbf6', text:'#000000',
+    hl:'#c4c4ee', hl2:'#d8e4d2',
+    accent:'#3a4a3a', accentText:'#ffffff',
+    muted:'#585c64',
+    title:'#fcfdf8', subtitle:'#e4e5f4', char:'#d8e4d2'
+  },
+  // 비 오는 날: 흐린 창밖과 노란 우비, 본문 글자는 순검정
+  'Rainy Day': {
+    outerBg:'#a9b2d6', card:'#f7f8fb', text:'#000000',
+    hl:'#c9cfe6', hl2:'#f6e8b4',
+    accent:'#e0b020', accentText:'#000000',
+    muted:'#555a6e',
+    title:'#ffffff', subtitle:'#e2e6f2', char:'#f6e8b4'
+  },
+  // 보름달물해파리: 검푸른 수조에 떠다니는 반투명 해파리, 본문 글자는 순검정
+  'Moon Jellyfish': {
+    outerBg:'#0e1428', card:'#f3f4fb', text:'#000000',
+    hl:'#d4d0f4', hl2:'#cfe6ee',
+    accent:'#4a52b0', accentText:'#ffffff',
+    muted:'#555a6c',
+    title:'#ffffff', subtitle:'#e2e4f2', char:'#d4d0f4'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -2434,6 +2530,7 @@ const THEME_GROUP_OF = {
   Hanji:'내추럴', Chestnut:'내추럴', Stone:'내추럴', 'Ivory Ink':'내추럴', Sandstone:'내추럴', Inverse:'내추럴', 'Red Dot':'내추럴', 'Sepia Photo':'내추럴', Newsprint:'내추럴', 'Paper White':'내추럴', 'Graph Paper':'내추럴', Letterpress:'내추럴', Airmail:'내추럴', Washi:'내추럴', 'Inverse Navy':'내추럴', 'Half Moon':'내추럴', 'Sage Mono':'내추럴', 'Inverse Slate':'내추럴', 'Index Card':'내추럴', Ledger:'내추럴', 'Manila Folder':'내추럴', Spreadsheet:'내추럴', Verdigris:'내추럴', 'Olive Leaf':'내추럴', Passport:'내추럴', 'Bank Note':'내추럴', 'Topo Map':'내추럴', Clipboard:'내추럴', Terrazzo:'내추럴', 'Sage Frame':'내추럴',
   'Lavender Fog':'파스텔', 'Aqua Milk':'파스텔', Pudding:'파스텔', 'Bubble Bath':'파스텔', 'Sweet Pea':'파스텔', Unicorn:'파스텔', 'Cream Soda':'파스텔', 'Peach Cloud':'파스텔', Custard:'파스텔', 'Hazy Rose':'파스텔', Clay:'내추럴', Birch:'내추럴', Walnut:'내추럴', Fern:'내추럴', Rye:'내추럴', Mudflat:'내추럴', Herbarium:'내추럴', Meadow:'내추럴', 'Dried Lavender':'내추럴', 'Pool Party':'비비드', Crayon:'비비드', Sprinkles:'비비드', 'Fruit Salad':'비비드', 'Dark Chocolate':'다크', 'Oil Slick':'다크', Rosewood:'다크', Petrol:'다크', Diner:'레트로', 'Avocado Kitchen':'레트로', Polaroid:'레트로', Arcade:'레트로', Sunbleached:'레트로', Kodachrome:'레트로', 'Bowling Alley':'레트로', 'Y2K Chrome':'레트로', 'Mid Century':'레트로', Motel:'레트로', 'Game Boy':'레트로', Postcard:'레트로', Milkshake:'레트로', 'Drive-in':'레트로', 'Vinyl Record':'레트로', 'Super 8':'레트로', Tupperware:'레트로', 'Ice Cream Parlor':'레트로', 'Pop Bottle':'레트로', 'Slide Film':'레트로', Laundromat:'레트로', Tiki:'레트로', Atomic:'레트로', Varsity:'레트로', Lapis:'비비드', 'Smoky Quartz':'다크', 'Imperial Jade':'내추럴', Azurite:'파스텔', Dancheong:'내추럴', Maehwa:'파스텔', Chalkboard:'다크',
   'Iris Garden':'비비드', 'Kraft Paper':'내추럴', Bruise:'파스텔', 'Tomato Garden':'비비드', Rooibos:'내추럴', 'Sakura Night':'다크', Pomegranate:'비비드', 'Desert Night':'다크', 'E-ink':'내추럴', 'Coral Reef':'비비드', Hojicha:'내추럴', 'Duotone Plum Lime':'비비드', 'Blueberry Muffin':'파스텔', Camellia:'비비드', Wasabi:'비비드', Illuminated:'레트로', Infrared:'파스텔', Fresco:'내추럴', Marigold:'비비드', Peacock:'다크', Basalt:'다크', Chamomile:'파스텔', 'Turquoise Matrix':'내추럴', Denim:'비비드', 'Mango Lassi':'파스텔', 'Ukiyo-e':'레트로', Ballpoint:'내추럴', 'Carbon Copy':'파스텔', Flamingo:'비비드', 'Koi Pond':'비비드', 'Matcha Latte':'파스텔', Buncheong:'내추럴', Succulent:'내추럴', 'Manuscript Paper':'레트로', 'Subway Map':'비비드',
+  Magnolia:'파스텔', Anemone:'파스텔', Seersucker:'파스텔', Tweed:'내추럴', 'Lunch Box':'레트로', 'Black Cat':'다크', Projector:'다크', Nemophila:'파스텔', 'Easter Egg':'파스텔', Lupine:'내추럴', 'Rainy Day':'내추럴', 'Moon Jellyfish':'다크',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = { Butter:'Butter Bar' };
