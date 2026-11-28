@@ -2500,6 +2500,110 @@ const THEMES = {
     muted:'#555a6c',
     title:'#ffffff', subtitle:'#e2e4f2', char:'#d4d0f4'
   },
+  // 타로 버블티: 타로 밀크티의 회보라와 흑당 타피오카, 본문 글자는 테마 색조를 띤 짙은 색
+  Taro: {
+    outerBg:'#d9cfe3', card:'#fcfaff', text:'#2b1838',
+    hl:'#cbb8de', hl2:'#e8dccd',
+    accent:'#4a3a3a', accentText:'#f3ecfa',
+    muted:'#5e5468',
+    title:'#fdfbff', subtitle:'#efe8f6', char:'#d6c6ea'
+  },
+  // 리치: 하얀 과육과 붉은 껍질, 본문 글자는 테마 색조를 띤 짙은 색
+  Lychee: {
+    outerBg:'#eef0e4', card:'#fffffa', text:'#3d0f17',
+    hl:'#f5c2cb', hl2:'#e3ead2',
+    accent:'#b8233f', accentText:'#ffffff',
+    muted:'#6b4b50',
+    title:'#fffdf6', subtitle:'#f3f4e8', char:'#f6c0c8'
+  },
+  // 나팔꽃: 청보라 꽃잎과 분홍 꽃목, 본문 글자는 테마 색조를 띤 짙은 색
+  'Morning Glory': {
+    outerBg:'#c9d1f2', card:'#fbfbff', text:'#12184a',
+    hl:'#b4bdf0', hl2:'#f0d6ea',
+    accent:'#3a3fb0', accentText:'#ffffff',
+    muted:'#4f5578',
+    title:'#f8f9ff', subtitle:'#e6e9fb', char:'#f1c9e6'
+  },
+  // 드라제: 설탕옷 입힌 아몬드의 민트·분홍·하늘, 본문 글자는 테마 색조를 띤 짙은 색
+  Dragee: {
+    outerBg:'#efe8df', card:'#fffdfa', text:'#2f2620',
+    hl:'#d7e6d6', hl2:'#f2dbe0',
+    accent:'#a9b8d8', accentText:'#1e2440',
+    muted:'#6a5f57',
+    title:'#fffdf9', subtitle:'#f5eee6', char:'#dfe9f4'
+  },
+  // 안개꽃: 흰 잔꽃과 회초록 줄기, 본문 글자는 테마 색조를 띤 짙은 색
+  'Baby\'s Breath': {
+    outerBg:'#dcd8e8', card:'#ffffff', text:'#1b2a1c',
+    hl:'#e0e9d6', hl2:'#f1eef5',
+    accent:'#4c6b4a', accentText:'#ffffff',
+    muted:'#5a6359',
+    title:'#ffffff', subtitle:'#efedf5', char:'#e9efe4'
+  },
+  // 쑥: 쑥떡의 회초록과 콩고물, 본문 글자는 테마 색조를 띤 짙은 색
+  Mugwort: {
+    outerBg:'#a9b59a', card:'#fafbf6', text:'#1e2810',
+    hl:'#d4dcc0', hl2:'#efe3c8',
+    accent:'#3e4a2c', accentText:'#ffffff',
+    muted:'#5a604c',
+    title:'#fafcf5', subtitle:'#e8eddd', char:'#e9e2c0'
+  },
+  // 매실: 청매실 연두와 볼 붉은 기운, 본문 글자는 테마 색조를 띤 짙은 색
+  Maesil: {
+    outerBg:'#e6edc3', card:'#fdfef4', text:'#23300a',
+    hl:'#d3e19a', hl2:'#f5d9cf',
+    accent:'#9b3c4f', accentText:'#ffffff',
+    muted:'#5d6646',
+    title:'#fbfdf0', subtitle:'#eef3d4', char:'#f4c8c0'
+  },
+  // 팥빙수: 눈꽃 얼음과 팥, 인절미 떡, 본문 글자는 테마 색조를 띤 짙은 색
+  Patbingsu: {
+    outerBg:'#d6e6f2', card:'#ffffff', text:'#2b1414',
+    hl:'#c6daec', hl2:'#ecd6cf',
+    accent:'#6b2a2a', accentText:'#ffffff',
+    muted:'#556068',
+    title:'#ffffff', subtitle:'#e9f2f9', char:'#e9c9c0'
+  },
+  // 도토리묵: 반투명 묵빛 갈색과 쪽파 양념, 본문 글자는 테마 색조를 띤 짙은 색
+  'Acorn Jelly': {
+    outerBg:'#8b6a52', card:'#fbf6f1', text:'#2d1a0e',
+    hl:'#d9bea6', hl2:'#dfe6c6',
+    accent:'#4a2e1c', accentText:'#f3e2cf',
+    muted:'#6a5646',
+    title:'#fff6ee', subtitle:'#f2e3d4', char:'#e8cfa8'
+  },
+  // 젤리주: 모로코 에메랄드 타일과 황동, 본문 글자는 테마 색조를 띤 짙은 색
+  Zellige: {
+    outerBg:'#0f6b5a', card:'#f7fbf8', text:'#002a20',
+    hl:'#a8e0cf', hl2:'#f2e2c4',
+    accent:'#8a5a10', accentText:'#ffffff',
+    muted:'#3e5a52',
+    title:'#f4fffb', subtitle:'#d6f2e9', char:'#f5d38c'
+  },
+  // 주크박스: 체리빛 몸체와 호박색 불빛, 크롬, 본문 글자는 테마 색조를 띤 짙은 색
+  Jukebox: {
+    outerBg:'#8e1020', card:'#fffaf2', text:'#3a0606',
+    hl:'#ffd07a', hl2:'#dfe3e8',
+    accent:'#2a2a2e', accentText:'#ffd07a',
+    muted:'#6a4a46',
+    title:'#ffffff', subtitle:'#ffe2c0', char:'#ffd07a'
+  },
+  // VHS: 검은 비디오테이프와 무지개 줄무늬, 본문 글자는 테마 색조를 띤 밝은 색
+  VHS: {
+    outerBg:'#121214', card:'#1c1c20', text:'#ececf0',
+    hl:'#3a2a6e', hl2:'#2e4a4a',
+    accent:'#ff5a3a', accentText:'#1a0400',
+    muted:'#8e8e98',
+    title:'#ffffff', subtitle:'#e2e2ea', char:'#ffd23a'
+  },
+  // 멤피스: 80년대 멤피스 디자인의 분홍·민트·노랑과 검은 지그재그, 본문 글자는 테마 색조를 띤 짙은 색
+  Memphis: {
+    outerBg:'#fbd3e6', card:'#fffefa', text:'#1a1430',
+    hl:'#8ee0d6', hl2:'#fff09a',
+    accent:'#1a1430', accentText:'#ffe96b',
+    muted:'#5c5470',
+    title:'#ffffff', subtitle:'#fff7fb', char:'#9ef0e5'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -2531,6 +2635,7 @@ const THEME_GROUP_OF = {
   'Lavender Fog':'파스텔', 'Aqua Milk':'파스텔', Pudding:'파스텔', 'Bubble Bath':'파스텔', 'Sweet Pea':'파스텔', Unicorn:'파스텔', 'Cream Soda':'파스텔', 'Peach Cloud':'파스텔', Custard:'파스텔', 'Hazy Rose':'파스텔', Clay:'내추럴', Birch:'내추럴', Walnut:'내추럴', Fern:'내추럴', Rye:'내추럴', Mudflat:'내추럴', Herbarium:'내추럴', Meadow:'내추럴', 'Dried Lavender':'내추럴', 'Pool Party':'비비드', Crayon:'비비드', Sprinkles:'비비드', 'Fruit Salad':'비비드', 'Dark Chocolate':'다크', 'Oil Slick':'다크', Rosewood:'다크', Petrol:'다크', Diner:'레트로', 'Avocado Kitchen':'레트로', Polaroid:'레트로', Arcade:'레트로', Sunbleached:'레트로', Kodachrome:'레트로', 'Bowling Alley':'레트로', 'Y2K Chrome':'레트로', 'Mid Century':'레트로', Motel:'레트로', 'Game Boy':'레트로', Postcard:'레트로', Milkshake:'레트로', 'Drive-in':'레트로', 'Vinyl Record':'레트로', 'Super 8':'레트로', Tupperware:'레트로', 'Ice Cream Parlor':'레트로', 'Pop Bottle':'레트로', 'Slide Film':'레트로', Laundromat:'레트로', Tiki:'레트로', Atomic:'레트로', Varsity:'레트로', Lapis:'비비드', 'Smoky Quartz':'다크', 'Imperial Jade':'내추럴', Azurite:'파스텔', Dancheong:'내추럴', Maehwa:'파스텔', Chalkboard:'다크',
   'Iris Garden':'비비드', 'Kraft Paper':'내추럴', Bruise:'파스텔', 'Tomato Garden':'비비드', Rooibos:'내추럴', 'Sakura Night':'다크', Pomegranate:'비비드', 'Desert Night':'다크', 'E-ink':'내추럴', 'Coral Reef':'비비드', Hojicha:'내추럴', 'Duotone Plum Lime':'비비드', 'Blueberry Muffin':'파스텔', Camellia:'비비드', Wasabi:'비비드', Illuminated:'레트로', Infrared:'파스텔', Fresco:'내추럴', Marigold:'비비드', Peacock:'다크', Basalt:'다크', Chamomile:'파스텔', 'Turquoise Matrix':'내추럴', Denim:'비비드', 'Mango Lassi':'파스텔', 'Ukiyo-e':'레트로', Ballpoint:'내추럴', 'Carbon Copy':'파스텔', Flamingo:'비비드', 'Koi Pond':'비비드', 'Matcha Latte':'파스텔', Buncheong:'내추럴', Succulent:'내추럴', 'Manuscript Paper':'레트로', 'Subway Map':'비비드',
   Magnolia:'파스텔', Anemone:'파스텔', Seersucker:'파스텔', Tweed:'내추럴', 'Lunch Box':'레트로', 'Black Cat':'다크', Projector:'다크', Nemophila:'파스텔', 'Easter Egg':'파스텔', Lupine:'내추럴', 'Rainy Day':'내추럴', 'Moon Jellyfish':'다크',
+  Taro:'파스텔', Lychee:'파스텔', 'Morning Glory':'파스텔', Dragee:'파스텔', 'Baby\'s Breath':'파스텔', Mugwort:'파스텔', Maesil:'파스텔', Patbingsu:'파스텔', 'Acorn Jelly':'내추럴', Zellige:'비비드', Jukebox:'레트로', VHS:'레트로', Memphis:'레트로',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = { Butter:'Butter Bar' };
