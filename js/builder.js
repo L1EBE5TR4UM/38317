@@ -524,8 +524,8 @@ ${topRow}
 </div>
 <div style="padding:22px 24px 18px 24px;background-color:${v.card};">
 <div style="width:28px;height:3px;background-color:${v.hl};margin-bottom:12px;font-size:0;line-height:0;">&nbsp;</div>
-<div style="font-family:${disp};font-size:42px;font-weight:600;line-height:1.05;letter-spacing:0.01em;color:${ink};">${T}</div>
-<div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;line-height:1.5;margin-top:10px;color:${mute};">${CH}</div>
+<div style="font-family:${disp};font-size:38px;font-weight:600;line-height:1.05;letter-spacing:0.01em;color:${ink};">${T}</div>
+<div style="font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;line-height:1.5;margin-top:10px;color:${mute};">${CH}</div>
 ${subtitle ? `<div style="font-family:${disp};font-style:italic;font-size:15px;line-height:1.5;margin-top:10px;padding-top:10px;border-top:1px solid ${hexToRgba(mute,0.3)};color:${ink};">${subtitle}</div>` : ''}
 </div>
 </div>`;
