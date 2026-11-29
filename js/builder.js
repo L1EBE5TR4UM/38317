@@ -525,7 +525,7 @@ ${topRow}
 <div style="padding:22px 24px 18px 24px;background-color:${v.card};">
 <div style="width:28px;height:3px;background-color:${v.hl};margin-bottom:12px;font-size:0;line-height:0;">&nbsp;</div>
 <div style="font-family:${disp};font-size:42px;font-weight:600;line-height:1.05;letter-spacing:0.01em;color:${ink};">${T}</div>
-<div style="font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;line-height:1.5;margin-top:10px;color:${mute};">${CH}</div>
+<div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;line-height:1.5;margin-top:10px;color:${mute};">${CH}</div>
 ${subtitle ? `<div style="font-family:${disp};font-style:italic;font-size:15px;line-height:1.5;margin-top:10px;padding-top:10px;border-top:1px solid ${hexToRgba(mute,0.3)};color:${ink};">${subtitle}</div>` : ''}
 </div>
 </div>`;
@@ -534,7 +534,7 @@ ${subtitle ? `<div style="font-family:${disp};font-style:italic;font-size:15px;l
 /* ===================================================================
    D TYPE 빌더 — 배너 제목 + 캐릭터 배지
    · 배너: Hero 이미지(아래쪽 어둡게) 또는 Muted 단색, 위에 작성자·제목·소제목
-   · 배지 = Character Name (배너 아래 경계에 반쯤 걸침, 제목과 반대쪽)
+   · 배지 = Character Name (배너 아래 경계에 반쯤 걸침, 제목과 반대쪽, 비우면 배지 없음)
    · 입력값은 A TYPE과 같음
    · 대사/속마음은 A·B·C와 같은 강조 박스
    =================================================================== */
@@ -590,7 +590,8 @@ ${subtitle ? `<div style="font-size:13px;line-height:1.6;margin-top:8px;color:${
   const badgeAlign = validAlign === 'left' ? 'right' : (validAlign === 'right' ? 'left' : 'center');
   const badge = `<div style="display:inline-block;padding:6px 16px;border-radius:999px;${badgeStyle}font-size:14px;font-weight:700;letter-spacing:0.02em;white-space:nowrap;line-height:1.5;box-shadow:0 3px 10px rgba(0,0,0,0.18);">${escapeHtml(character)}</div>`;
 
-  const row = `<div style="margin-top:-17px;padding:0 26px;text-align:${badgeAlign};">${badge}</div>`;
+  // 캐릭터 이름을 비우면 배지 줄 자체를 넣지 않음
+  const row = character.trim() ? `<div style="margin-top:-17px;padding:0 26px;text-align:${badgeAlign};">${badge}</div>` : '';
 
   return `${scrollStyle}${thumbImg}<div style="max-width:${mw}px;margin:0 auto;padding:0;box-sizing:border-box;font-family:${font};color:${v.text};background-color:${v.card};border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
 ${banner}
