@@ -2604,6 +2604,14 @@ const THEMES = {
     muted:'#5c5470',
     title:'#ffffff', subtitle:'#fff7fb', char:'#9ef0e5'
   },
+  // 옅은 레몬 연두 대사(#ecf0ae) + 흰 카드·순검정 글자, 플레이 버튼·EQ만 하늘색(#8fc3e8) 포인트
+  'Citron Sky': {
+    outerBg:'#fbfcef', card:'#ffffff', text:'#000000',
+    hl:'#ecf0ae', hl2:'#f6f8e0',
+    accent:'#8fc3e8', accentText:'#1f4f7a',
+    muted:'#858c4c',
+    title:'#fdfef4', subtitle:'#ffffff', char:'#f3f6cc'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -2636,6 +2644,7 @@ const THEME_GROUP_OF = {
   'Iris Garden':'비비드', 'Kraft Paper':'내추럴', Bruise:'파스텔', 'Tomato Garden':'비비드', Rooibos:'내추럴', 'Sakura Night':'다크', Pomegranate:'비비드', 'Desert Night':'다크', 'E-ink':'내추럴', 'Coral Reef':'비비드', Hojicha:'내추럴', 'Duotone Plum Lime':'비비드', 'Blueberry Muffin':'파스텔', Camellia:'비비드', Wasabi:'비비드', Illuminated:'레트로', Infrared:'파스텔', Fresco:'내추럴', Marigold:'비비드', Peacock:'다크', Basalt:'다크', Chamomile:'파스텔', 'Turquoise Matrix':'내추럴', Denim:'비비드', 'Mango Lassi':'파스텔', 'Ukiyo-e':'레트로', Ballpoint:'내추럴', 'Carbon Copy':'파스텔', Flamingo:'비비드', 'Koi Pond':'비비드', 'Matcha Latte':'파스텔', Buncheong:'내추럴', Succulent:'내추럴', 'Manuscript Paper':'레트로', 'Subway Map':'비비드',
   Magnolia:'파스텔', Anemone:'파스텔', Seersucker:'파스텔', Tweed:'내추럴', 'Lunch Box':'레트로', 'Black Cat':'다크', Projector:'다크', Nemophila:'파스텔', 'Easter Egg':'파스텔', Lupine:'내추럴', 'Rainy Day':'내추럴', 'Moon Jellyfish':'다크',
   Taro:'파스텔', Lychee:'파스텔', 'Morning Glory':'파스텔', Dragee:'파스텔', 'Baby\'s Breath':'파스텔', Mugwort:'파스텔', Maesil:'파스텔', Patbingsu:'파스텔', 'Acorn Jelly':'내추럴', Zellige:'비비드', Jukebox:'레트로', VHS:'레트로', Memphis:'레트로',
+  'Citron Sky':'파스텔',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = { Butter:'Butter Bar' };
