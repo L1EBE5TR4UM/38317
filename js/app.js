@@ -85,11 +85,11 @@ themePicker.innerHTML = `
   </div>`;
 
 function themeMini(t, big){
-  return `<span class="tp-m${big?' lg':''}" style="background:${t.outerBg}"><span class="tp-mc" style="background:${t.card}">`
-    + `<span class="tp-l" style="background:${t.hl};width:80%"></span>`
-    + `<span class="tp-l" style="background:${t.text};opacity:.35;width:95%"></span>`
-    + `<span class="tp-l" style="background:${t.hl2 || t.hl};width:55%"></span>`
-    + `<span class="tp-dot" style="background:${t.accent}"></span></span></span>`;
+  return `<span class="tp-m${big?' lg':''}" aria-hidden="true" style="background:${t.outerBg}">`
+    + `<span class="tp-l" style="background:${t.hl}"></span>`
+    + `<span class="tp-l" style="background:${t.text}"></span>`
+    + `<span class="tp-l" style="background:${t.hl2 || t.hl}"></span>`
+    + `<span class="tp-dot" style="background:${t.accent}"></span></span>`;
 }
 function tpMatches(name, filter){
   if (filter === '전체') return true;
