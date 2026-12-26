@@ -1,3 +1,4 @@
+let drafts;
 const state = {
   type:'A',
   theme:'Default',
@@ -256,7 +257,7 @@ THEME_KEYS.forEach(k=>{
 }));
 
 /* ---------- INPUT WIRING ---------- */
-document.querySelectorAll('input, select, textarea').forEach(el=>{
+document.querySelectorAll('main input, main select, main textarea').forEach(el=>{
   el.addEventListener('input', render);
   el.addEventListener('change', render);
 });
@@ -338,6 +339,7 @@ function render(){
   $('previewFrame').style.background = previewTransparentC ? '#ffffff' : '';
   $('previewFrame').innerHTML = html;
   $('outputCode').textContent = html;
+  drafts?.schedule();
 }
 
 /* ---------- COPY ---------- */
@@ -366,7 +368,7 @@ function snapshot(){
   const s = { app: 'log-library', kind: 'preset', v: PRESET_VERSION, type: state.type, theme: state.theme, vars: {...state.themeVars}, fields: {} };
   document.querySelectorAll('[id^="f-"], [id^="t-"]').forEach(el=>{
     if(el.type==='checkbox') s.fields[el.id] = el.checked;
-    else if(el.type==='color' || el.type==='text' || el.type==='url' || el.type==='number' || el.tagName==='SELECT' || el.tagName==='TEXTAREA') s.fields[el.id] = el.value;
+    else if(el.type==='color' || el.type==='text' || el.type==='url' || el.type==='number' || el.type==='range' || el.tagName==='SELECT' || el.tagName==='TEXTAREA') s.fields[el.id] = el.value;
   });
   return s;
 }
@@ -507,3 +509,4 @@ refreshPresetList();
 syncTypeUI();
 repaintChips();
 render();
+drafts = initDrafts();

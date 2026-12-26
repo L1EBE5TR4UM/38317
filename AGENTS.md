@@ -30,6 +30,7 @@ css/style.css     편집 화면 디자인
 js/utils.js       공용 함수
 js/themes.js      테마 데이터
 js/builder.js     로그 HTML 생성
+js/drafts.js      임시 저장과 복구 (app.js 바로 앞에서 로드)
 js/app.js         화면 조작·프리셋·첫 실행 (반드시 마지막에 로드)
 assets/           이미지
 AGENTS.md         이 문서
@@ -37,7 +38,7 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 ```
 
 ### 동작 흐름
-1. 브라우저가 `utils → themes → builder → app` 순서로 스크립트를 불러온다.
+1. 브라우저가 `utils → themes → builder → drafts → app` 순서로 스크립트를 불러온다.
 2. `app.js`가 기본 상태(`state`: 현재 TYPE·테마·색)를 만들고 버튼과 입력란에 이벤트를 연결한다.
 3. 입력이 바뀔 때마다 `render()`가 `buildHTML()`(builder.js)을 호출한다.
 4. `buildHTML()`은 `state`와 입력란 값을 읽어 블로그용 HTML 문자열을 만든다.
@@ -52,7 +53,7 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 ## 3. 꼭 지킬 규칙
 
 ### 3-1. 스크립트 순서
-`js/app.js`는 `index.html`의 `<script>` 중 **맨 마지막**에 둡니다. `app.js`는 불러오자마자 `THEMES.Default`를 읽고 `render()`를 실행하므로, 그 전에 다른 파일이 모두 불려 와 있어야 합니다. 나머지 세 파일은 정의만 하므로 서로 순서는 상관없습니다(실제 테스트로 확인함). 새 JS 파일은 `app.js` 위에 추가하고, 불러오자마자 실행되는 코드는 넣지 않습니다.
+`js/app.js`는 `index.html`의 `<script>` 중 **맨 마지막**에 둡니다. `app.js`는 불러오자마자 `THEMES.Default`를 읽고 `render()`를 실행하므로, 그 전에 다른 파일이 모두 불려 와 있어야 합니다. 나머지 네 파일은 정의만 하므로 서로 순서는 상관없습니다(실제 테스트로 확인함). 새 JS 파일은 `app.js` 위에 추가하고, 불러오자마자 실행되는 코드는 넣지 않습니다.
 
 ### 3-2. 경로
 - `css/style.css` 안에서는 `../assets/...`
@@ -72,6 +73,7 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 - 사용자 입력을 HTML에 넣을 때는 `escapeHtml`을 거칩니다.
 
 ### 3-5. 프리셋 호환성
+- 임시 저장은 사진 조정 슬라이더를 포함한 snapshot()을 사용합니다. 편집 후 2초 또는 화면을 떠날 때 최근 3개를 log-library-drafts-v1에 보관하며 log-library-autosave로 켜고 끕니다. 첫 실행과 복구 자체는 저장하지 않습니다.
 - 프리셋은 지금 TYPE·테마 색과 `f-`, `t-`로 시작하는 `id`의 값을 이름 붙여 이 브라우저에 저장한 것입니다(`snapshot()`).
 - 형식: `{"app":"log-library","kind":"preset","v":3,"type":…,"theme":…,"vars":{…},"fields":{…}}`. `restore()`와 Import JSON은 이 형식(`PRESET_VERSION`과 같은 `v`)만 받습니다.
 - v3에서 새로 시작했습니다. 예전 형식(`log-atelier-presets-v2`, Log Atelier 내보내기)은 읽지 않습니다.

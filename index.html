@@ -14,7 +14,13 @@
 
 <header>
   <h1>LOG LIBRARY</h1>
-  <p class="header-sub">Last Updated &middot; December 14, 2026</p>
+  <p class="header-sub">Last Updated &middot; December 27, 2026</p>
+  <details id="drafts">
+    <summary>임시 저장 · <span id="draftStatus" role="status"></span></summary>
+    <label><input type="checkbox" id="autoSave" checked> 자동 저장</label>
+    <div>이 브라우저에만 최근 3개를 보관합니다. 자동 저장을 꺼도 기존 기록은 유지됩니다.</div>
+    <div id="draftList"></div>
+  </details>
 </header>
 
 <main>
@@ -284,6 +290,7 @@ She laughs—pink silk catching the sun. "Playfulness," I whisper, "masks a code
 <script src="js/utils.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/builder.js"></script>
+<script src="js/drafts.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
