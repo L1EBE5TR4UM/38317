@@ -2612,7 +2612,7 @@ const THEMES = {
     muted:'#858c4c',
     title:'#fdfef4', subtitle:'#ffffff', char:'#f3f6cc'
   },
-  'Yuzu Hydrangea': {
+  'Yuzu Bloom': {
     outerBg:'#fff2ba', card:'#ffffff', text:'#000000',
     hl:'#c3dbff', hl2:'#f6d9ee',
     accent:'#59539f', accentText:'#ffffff',
@@ -2633,28 +2633,28 @@ const THEMES = {
     muted:'#674255',
     title:'#ffffff', subtitle:'#ffffff', char:'#e1f4ed'
   },
-  'Cherry Blossom Soda': {
+  'Sakura Soda': {
     outerBg:'#bcebf1', card:'#ffffff', text:'#000000',
     hl:'#ffbfda', hl2:'#ece4ff',
     accent:'#4854ab', accentText:'#ffffff',
     muted:'#415674',
     title:'#ffffff', subtitle:'#ffffff', char:'#ece4ff'
   },
-  'Green Grape Jelly': {
+  'Muscat': {
     outerBg:'#d4f4cb', card:'#ffffff', text:'#000000',
     hl:'#cfc2ff', hl2:'#fff1b6',
     accent:'#6343ae', accentText:'#ffffff',
     muted:'#514565',
     title:'#ffffff', subtitle:'#ffffff', char:'#fff1b6'
   },
-  'Vanilla Bean': {
+  'Vanilla': {
     outerBg:'#c3b2ef', card:'#ffffff', text:'#000000',
     hl:'#e9c3a1', hl2:'#fff1c9',
     accent:'#643f29', accentText:'#ffffff',
     muted:'#4a354a',
     title:'#ffffff', subtitle:'#ffffff', char:'#fff1c9'
   },
-  'Celadon Wildflower': {
+  'Wildflower': {
     outerBg:'#bdb4a1', card:'#ffffff', text:'#000000',
     hl:'#c6c5f5', hl2:'#f3db9d',
     accent:'#375b3a', accentText:'#ffffff',
@@ -2694,14 +2694,21 @@ const THEME_GROUP_OF = {
   Magnolia:'파스텔', Anemone:'파스텔', Seersucker:'파스텔', Tweed:'내추럴', 'Lunch Box':'레트로', 'Black Cat':'다크', Projector:'다크', Nemophila:'파스텔', 'Easter Egg':'파스텔', Lupine:'내추럴', 'Rainy Day':'내추럴', 'Moon Jellyfish':'다크',
   Taro:'파스텔', Lychee:'파스텔', 'Morning Glory':'파스텔', Dragee:'파스텔', 'Baby\'s Breath':'파스텔', Mugwort:'파스텔', Maesil:'파스텔', Patbingsu:'파스텔', 'Acorn Jelly':'내추럴', Zellige:'비비드', Jukebox:'레트로', VHS:'레트로', Memphis:'레트로',
   'Citron Sky':'파스텔',
-  'Yuzu Hydrangea':'파스텔',
+  'Yuzu Bloom':'파스텔',
   'Peach Leaf':'파스텔',
   'Lilac Butter':'파스텔',
-  'Cherry Blossom Soda':'파스텔',
-  'Green Grape Jelly':'파스텔',
-  'Vanilla Bean':'파스텔',
-  'Celadon Wildflower':'내추럴',
+  'Sakura Soda':'파스텔',
+  'Muscat':'파스텔',
+  'Vanilla':'파스텔',
+  'Wildflower':'내추럴',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
-const THEME_RENAMED = { Butter:'Butter Bar' };
+const THEME_RENAMED = {
+  Butter:'Butter Bar',
+  'Yuzu Hydrangea':'Yuzu Bloom',
+  'Cherry Blossom Soda':'Sakura Soda',
+  'Green Grape Jelly':'Muscat',
+  'Vanilla Bean':'Vanilla',
+  'Celadon Wildflower':'Wildflower',
+};
 const THEME_KEYS = ['outerBg','card','text','hl','hl2','accent','accentText','muted','title','subtitle','char'];
