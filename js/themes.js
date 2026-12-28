@@ -3018,6 +3018,146 @@ const THEMES = {
     muted:'#23323f',
     title:'#f1eaea', subtitle:'#ffffff', char:'#f1eaea'
   },
+  Sundae: {
+    outerBg:'#ffc790', card:'#ffffff', text:'#000000',
+    hl:'#fff2a3', hl2:'#fff9d6',
+    accent:'#173e49', accentText:'#ffffff',
+    muted:'#26373c',
+    title:'#fffbe2', subtitle:'#ffffff', char:'#fffbe2'
+  },
+  Almond: {
+    outerBg:'#d3ac87', card:'#ffffff', text:'#000000',
+    hl:'#f5e9b4', hl2:'#faf5dd',
+    accent:'#364d35', accentText:'#ffffff',
+    muted:'#344333',
+    title:'#fcf8e7', subtitle:'#ffffff', char:'#fcf8e7'
+  },
+  Shortcake: {
+    outerBg:'#ffeeb4', card:'#ffffff', text:'#000000',
+    hl:'#eeb985', hl2:'#f7e0c8',
+    accent:'#6e422a', accentText:'#ffffff',
+    muted:'#633c28',
+    title:'#fae9d8', subtitle:'#ffffff', char:'#fae9d8'
+  },
+  Gelato: {
+    outerBg:'#fde7bf', card:'#ffffff', text:'#000000',
+    hl:'#f4b3ac', hl2:'#faddda',
+    accent:'#327484', accentText:'#ffffff',
+    muted:'#264851',
+    title:'#fbe7e4', subtitle:'#ffffff', char:'#fbe7e4'
+  },
+  Hazelnut: {
+    outerBg:'#734433', card:'#ffffff', text:'#000000',
+    hl:'#eac9a2', hl2:'#f6e7d5',
+    accent:'#bbc085', accentText:'#000000',
+    muted:'#38241c',
+    title:'#f8eee1', subtitle:'#ffffff', char:'#f8eee1'
+  },
+  Pecan: {
+    outerBg:'#bca18e', card:'#ffffff', text:'#000000',
+    hl:'#fcc995', hl2:'#fee7cf',
+    accent:'#523606', accentText:'#ffffff',
+    muted:'#462f20',
+    title:'#feeedd', subtitle:'#ffffff', char:'#feeedd'
+  },
+  Dulce: {
+    outerBg:'#e59366', card:'#ffffff', text:'#000000',
+    hl:'#f9d7a9', hl2:'#fcedd8',
+    accent:'#263563', accentText:'#ffffff',
+    muted:'#222d4d',
+    title:'#fdf2e3', subtitle:'#ffffff', char:'#fdf2e3'
+  },
+  Pelican: {
+    outerBg:'#eee0bd', card:'#ffffff', text:'#000000',
+    hl:'#9dc4ce', hl2:'#d3e4e9',
+    accent:'#1f4d54', accentText:'#ffffff',
+    muted:'#253f46',
+    title:'#e0ecef', subtitle:'#ffffff', char:'#e0ecef'
+  },
+  Felt: {
+    outerBg:'#71697b', card:'#ffffff', text:'#000000',
+    hl:'#d7b7b8', hl2:'#eddfdf',
+    accent:'#352e55', accentText:'#ffffff',
+    muted:'#302944',
+    title:'#f2e8e8', subtitle:'#ffffff', char:'#f2e8e8'
+  },
+  Veil: {
+    outerBg:'#f5ddea', card:'#ffffff', text:'#000000',
+    hl:'#afc1eb', hl2:'#dbe3f6',
+    accent:'#582360', accentText:'#ffffff',
+    muted:'#4a2a50',
+    title:'#e5ebf9', subtitle:'#ffffff', char:'#e5ebf9'
+  },
+  Shale: {
+    outerBg:'#565465', card:'#ffffff', text:'#000000',
+    hl:'#b0bac6', hl2:'#dbe0e5',
+    accent:'#f2d7ab', accentText:'#000000',
+    muted:'#32313d',
+    title:'#e6e9ed', subtitle:'#ffffff', char:'#e6e9ed'
+  },
+  Dust: {
+    outerBg:'#c3b1b5', card:'#ffffff', text:'#000000',
+    hl:'#b29caa', hl2:'#dcd2d9',
+    accent:'#35473d', accentText:'#ffffff',
+    muted:'#343933',
+    title:'#e6dfe4', subtitle:'#ffffff', char:'#e6dfe4'
+  },
+  Loom: {
+    outerBg:'#8f8583', card:'#ffffff', text:'#000000',
+    hl:'#dfc3a0', hl2:'#f1e4d4',
+    accent:'#202941', accentText:'#ffffff',
+    muted:'#202941',
+    title:'#f5ece1', subtitle:'#ffffff', char:'#f5ece1'
+  },
+  Cinema: {
+    outerBg:'#88202e', card:'#ffffff', text:'#000000',
+    hl:'#ffe3ab', hl2:'#fff2d9',
+    accent:'#bdd6ff', accentText:'#000000',
+    muted:'#451722',
+    title:'#fff6e4', subtitle:'#ffffff', char:'#fff6e4'
+  },
+  Cassette: {
+    outerBg:'#174968', card:'#ffffff', text:'#000000',
+    hl:'#faa495', hl2:'#fdd6cf',
+    accent:'#f8d865', accentText:'#000000',
+    muted:'#132e42',
+    title:'#fde2dd', subtitle:'#ffffff', char:'#fde2dd'
+  },
+  Rodeo: {
+    outerBg:'#c16945', card:'#ffffff', text:'#000000',
+    hl:'#a8d7e3', hl2:'#d8edf2',
+    accent:'#532625', accentText:'#ffffff',
+    muted:'#411f1e',
+    title:'#e3f2f6', subtitle:'#ffffff', char:'#e3f2f6'
+  },
+  Blackberry: {
+    outerBg:'#221b4a', card:'#ffffff', text:'#000000',
+    hl:'#e9a3b1', hl2:'#f5d6dc',
+    accent:'#f4e896', accentText:'#000000',
+    muted:'#1e1936',
+    title:'#f8e2e6', subtitle:'#ffffff', char:'#f8e2e6'
+  },
+  Aubergine: {
+    outerBg:'#392040', card:'#ffffff', text:'#000000',
+    hl:'#f0ac58', hl2:'#f8dab4',
+    accent:'#d9c5ff', accentText:'#000000',
+    muted:'#291830',
+    title:'#fae4ca', subtitle:'#ffffff', char:'#fae4ca'
+  },
+  Mulberry: {
+    outerBg:'#642e58', card:'#ffffff', text:'#000000',
+    hl:'#a9ddef', hl2:'#d8f0f8',
+    accent:'#ebffb4', accentText:'#000000',
+    muted:'#402139',
+    title:'#e3f4fa', subtitle:'#ffffff', char:'#e3f4fa'
+  },
+  Porcini: {
+    outerBg:'#d5c0ad', card:'#ffffff', text:'#000000',
+    hl:'#abcee6', hl2:'#d9e9f4',
+    accent:'#73200c', accentText:'#ffffff',
+    muted:'#53241c',
+    title:'#e4eff7', subtitle:'#ffffff', char:'#e4eff7'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -3109,6 +3249,26 @@ const THEME_GROUP_OF = {
   Shell:'파스텔',
   Eclipse:'비비드',
   Twill:'내추럴',
+  Sundae:'비비드',
+  Almond:'내추럴',
+  Shortcake:'내추럴',
+  Gelato:'파스텔',
+  Hazelnut:'내추럴',
+  Pecan:'내추럴',
+  Dulce:'비비드',
+  Pelican:'내추럴',
+  Felt:'내추럴',
+  Veil:'파스텔',
+  Shale:'내추럴',
+  Dust:'내추럴',
+  Loom:'내추럴',
+  Cinema:'레트로',
+  Cassette:'레트로',
+  Rodeo:'레트로',
+  Blackberry:'비비드',
+  Aubergine:'비비드',
+  Mulberry:'비비드',
+  Porcini:'비비드',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
