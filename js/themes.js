@@ -2661,6 +2661,181 @@ const THEMES = {
     muted:'#39372d',
     title:'#ffffff', subtitle:'#ffffff', char:'#f3db9d'
   },
+  'Lemon Bow': {
+    outerBg:'#e8f1c4', card:'#ffffff', text:'#000000',
+    hl:'#ffe587', hl2:'#fff3c9',
+    accent:'#7ba4b3', accentText:'#000000',
+    muted:'#3e4c51',
+    title:'#ffffff', subtitle:'#fff3c9', char:'#ffe587'
+  },
+  'Yuzu Salt': {
+    outerBg:'#d1e4ff', card:'#ffffff', text:'#000000',
+    hl:'#ffd688', hl2:'#ffedc9',
+    accent:'#2eab7f', accentText:'#000000',
+    muted:'#244e3f',
+    title:'#ffffff', subtitle:'#ffedc9', char:'#ffd688'
+  },
+  'Buttercup': {
+    outerBg:'#fff4c1', card:'#ffffff', text:'#000000',
+    hl:'#ffe4b2', hl2:'#fff3dc',
+    accent:'#ff3681', accentText:'#000000',
+    muted:'#6b2640',
+    title:'#ffffff', subtitle:'#fff3dc', char:'#ffe4b2'
+  },
+  'Gold Sand': {
+    outerBg:'#d1c8e4', card:'#ffffff', text:'#000000',
+    hl:'#f1cf84', hl2:'#f9e9c8',
+    accent:'#505e3f', accentText:'#ffffff',
+    muted:'#2f3429',
+    title:'#ffffff', subtitle:'#f9e9c8', char:'#f1cf84'
+  },
+  'Butter Pearl': {
+    outerBg:'#f3e6ff', card:'#ffffff', text:'#000000',
+    hl:'#f8ea99', hl2:'#fcf6d1',
+    accent:'#ce80a6', accentText:'#000000',
+    muted:'#5a404c',
+    title:'#ffffff', subtitle:'#fcf6d1', char:'#f8ea99'
+  },
+  'Sunshower': {
+    outerBg:'#414963', card:'#ffffff', text:'#000000',
+    hl:'#fff090', hl2:'#fff8cd',
+    accent:'#f9b054', accentText:'#000000',
+    muted:'#252129',
+    title:'#ffffff', subtitle:'#fff8cd', char:'#fff090'
+  },
+  'Soda Bow': {
+    outerBg:'#fffae9', card:'#ffffff', text:'#000000',
+    hl:'#aae6ff', hl2:'#d9f4ff',
+    accent:'#db4f84', accentText:'#000000',
+    muted:'#5e2f41',
+    title:'#ffffff', subtitle:'#d9f4ff', char:'#aae6ff'
+  },
+  'Blue Bloom': {
+    outerBg:'#f3eeff', card:'#ffffff', text:'#000000',
+    hl:'#a8c9ff', hl2:'#d8e7ff',
+    accent:'#9c3697', accentText:'#ffffff',
+    muted:'#492647',
+    title:'#ffffff', subtitle:'#d8e7ff', char:'#a8c9ff'
+  },
+  'Ice Lake': {
+    outerBg:'#d5f4f0', card:'#ffffff', text:'#000000',
+    hl:'#87d9ed', hl2:'#c9eef7',
+    accent:'#114c64', accentText:'#ffffff',
+    muted:'#1a2e36',
+    title:'#ffffff', subtitle:'#c9eef7', char:'#87d9ed'
+  },
+  'Summer Mail': {
+    outerBg:'#ffffbc', card:'#ffffff', text:'#000000',
+    hl:'#b3dcff', hl2:'#ddefff',
+    accent:'#ae180d', accentText:'#ffffff',
+    muted:'#4f1c18',
+    title:'#ffffff', subtitle:'#ddefff', char:'#b3dcff'
+  },
+  'Sea Foam': {
+    outerBg:'#e1f6f3', card:'#ffffff', text:'#000000',
+    hl:'#96e8e6', hl2:'#d0f5f4',
+    accent:'#8673d3', accentText:'#000000',
+    muted:'#423b5c',
+    title:'#ffffff', subtitle:'#d0f5f4', char:'#96e8e6'
+  },
+  'Contrail': {
+    outerBg:'#c2d3f2', card:'#ffffff', text:'#000000',
+    hl:'#c9e9ff', hl2:'#e7f5ff',
+    accent:'#ffefa1', accentText:'#000000',
+    muted:'#6b654b',
+    title:'#ffffff', subtitle:'#e7f5ff', char:'#c9e9ff'
+  },
+  'Grape Frost': {
+    outerBg:'#fff3ff', card:'#ffffff', text:'#000000',
+    hl:'#c8b1ff', hl2:'#e6dcff',
+    accent:'#699fec', accentText:'#000000',
+    muted:'#384a64',
+    title:'#ffffff', subtitle:'#e6dcff', char:'#c8b1ff'
+  },
+  'Violet Night': {
+    outerBg:'#3e305c', card:'#ffffff', text:'#000000',
+    hl:'#d7b4ff', hl2:'#edddff',
+    accent:'#f4c95b', accentText:'#000000',
+    muted:'#252129',
+    title:'#ffffff', subtitle:'#edddff', char:'#d7b4ff'
+  },
+  'Ink Drop': {
+    outerBg:'#c2d9e8', card:'#ffffff', text:'#000000',
+    hl:'#a7acf3', hl2:'#d7dafa',
+    accent:'#5a1269', accentText:'#ffffff',
+    muted:'#331a38',
+    title:'#ffffff', subtitle:'#d7dafa', char:'#a7acf3'
+  },
+  'Red Stage': {
+    outerBg:'#411e27', card:'#ffffff', text:'#000000',
+    hl:'#ff9898', hl2:'#ffd1d1',
+    accent:'#ffe2bb', accentText:'#000000',
+    muted:'#252129',
+    title:'#ffffff', subtitle:'#ffd1d1', char:'#ff9898'
+  },
+  'Moss': {
+    outerBg:'#dee6c8', card:'#ffffff', text:'#000000',
+    hl:'#acd691', hl2:'#daedce',
+    accent:'#706f48', accentText:'#ffffff',
+    muted:'#3a3a2c',
+    title:'#ffffff', subtitle:'#daedce', char:'#acd691'
+  },
+  'Herb Salt': {
+    outerBg:'#fff0ca', card:'#ffffff', text:'#000000',
+    hl:'#b1e7bb', hl2:'#dcf4e0',
+    accent:'#a16617', accentText:'#ffffff',
+    muted:'#4b371c',
+    title:'#ffffff', subtitle:'#dcf4e0', char:'#b1e7bb'
+  },
+  'Jade Tide': {
+    outerBg:'#d8f5eb', card:'#ffffff', text:'#000000',
+    hl:'#79e1bd', hl2:'#c3f2e1',
+    accent:'#326799', accentText:'#ffffff',
+    muted:'#253748',
+    title:'#ffffff', subtitle:'#c3f2e1', char:'#79e1bd'
+  },
+  'Pine Candy': {
+    outerBg:'#396254', card:'#ffffff', text:'#000000',
+    hl:'#b8edaa', hl2:'#dff7d9',
+    accent:'#f6da82', accentText:'#000000',
+    muted:'#252129',
+    title:'#ffffff', subtitle:'#dff7d9', char:'#b8edaa'
+  },
+  'Oat Biscuit': {
+    outerBg:'#fff5b4', card:'#ffffff', text:'#000000',
+    hl:'#dfbd97', hl2:'#f1e1d0',
+    accent:'#570f8d', accentText:'#ffffff',
+    muted:'#321944',
+    title:'#ffffff', subtitle:'#f1e1d0', char:'#dfbd97'
+  },
+  'Sesame': {
+    outerBg:'#e3d7d9', card:'#ffffff', text:'#000000',
+    hl:'#bbb8c2', hl2:'#e0dfe4',
+    accent:'#7b1200', accentText:'#ffffff',
+    muted:'#3e1a14',
+    title:'#ffffff', subtitle:'#e0dfe4', char:'#bbb8c2'
+  },
+  'Silver Film': {
+    outerBg:'#d7feff', card:'#ffffff', text:'#000000',
+    hl:'#afbfce', hl2:'#dbe2e9',
+    accent:'#ae4d13', accentText:'#ffffff',
+    muted:'#4f2e1a',
+    title:'#ffffff', subtitle:'#dbe2e9', char:'#afbfce'
+  },
+  'Ink Letter': {
+    outerBg:'#30323a', card:'#ffffff', text:'#000000',
+    hl:'#c6c5d1', hl2:'#e5e5ea',
+    accent:'#e5936d', accentText:'#000000',
+    muted:'#252129',
+    title:'#ffffff', subtitle:'#e5e5ea', char:'#c6c5d1'
+  },
+  'Night Study': {
+    outerBg:'#252324', card:'#ffffff', text:'#000000',
+    hl:'#d6b69c', hl2:'#edded2',
+    accent:'#d4c096', accentText:'#000000',
+    muted:'#252129',
+    title:'#ffffff', subtitle:'#edded2', char:'#d6b69c'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -2701,6 +2876,31 @@ const THEME_GROUP_OF = {
   'Muscat':'파스텔',
   'Vanilla':'파스텔',
   'Wildflower':'내추럴',
+  'Lemon Bow':'파스텔',
+  'Yuzu Salt':'파스텔',
+  'Buttercup':'파스텔',
+  'Gold Sand':'내추럴',
+  'Butter Pearl':'파스텔',
+  'Sunshower':'다크',
+  'Soda Bow':'파스텔',
+  'Blue Bloom':'파스텔',
+  'Ice Lake':'파스텔',
+  'Summer Mail':'레트로',
+  'Sea Foam':'파스텔',
+  'Contrail':'파스텔',
+  'Grape Frost':'파스텔',
+  'Violet Night':'다크',
+  'Ink Drop':'파스텔',
+  'Red Stage':'다크',
+  'Moss':'내추럴',
+  'Herb Salt':'내추럴',
+  'Jade Tide':'비비드',
+  'Pine Candy':'다크',
+  'Oat Biscuit':'레트로',
+  'Sesame':'내추럴',
+  'Silver Film':'레트로',
+  'Ink Letter':'다크',
+  'Night Study':'다크',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
