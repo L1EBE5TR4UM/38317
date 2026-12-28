@@ -110,6 +110,7 @@
   .type-mini .dk{background:#2b241c; border-radius:999px}
 
   .section{padding:18px 22px; border-bottom:1px solid var(--line)}
+  @media (max-width:360px){ .section{padding-inline:10px} }
   .section:last-child{border-bottom:0}
   .section-title{
     font-family:'Cormorant Garamond', serif;
@@ -173,6 +174,25 @@
     color:var(--ink); padding:8px 2px; font:inherit; font-size:13px; box-shadow:none}
   .tp-search:focus{outline:none; border-color:var(--accent); box-shadow:none}
   .tp-search::placeholder{color:var(--ink-mute)}
+  .tp-hues{display:grid; grid-template-columns:repeat(9,1fr)}
+  .tp-hues button{display:grid; place-items:center; padding:0; height:32px; background:none; border:0; cursor:pointer}
+  .tp-hues button::before{content:''; width:18px; height:18px; background:var(--swatch); border-radius:50%}
+  .tp-hues button:hover::before{transform:scale(1.1)}
+  .tp-hues button[aria-pressed=true]::before{outline:1.5px solid var(--accent); outline-offset:3px}
+  .tp-tools{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12px; color:var(--ink-dim)}
+  .tp-tools[hidden]{display:none}
+  .tp-tools button,.tp-tools select{font:inherit; color:inherit; padding:5px 7px; min-height:32px; border-radius:6px;
+    border:1px solid var(--field-line); background:var(--field); cursor:pointer; width:auto; max-width:100%}
+  .tp-tools button:hover,.tp-tools select:hover{border-color:var(--accent)}
+  .tp-tools button[aria-pressed=true]{background:var(--accent); border-color:var(--accent); color:var(--on-ink)}
+  .tp-tools button:disabled,.tp-arrow:disabled{opacity:.45; cursor:default}
+  #tp-paper{flex:1}
+  #tp-base{color:var(--accent); overflow-wrap:anywhere}
+  .tp-results{border-bottom:1px solid var(--line); padding-bottom:5px}
+  .tp-results button{background:none; border:none; color:var(--accent)}
+  .tp-results button:hover{text-decoration:underline}
+  #tp-count{margin-right:auto}
+  @media (pointer:coarse){.tp-hues button,.tp-tools button,.tp-tools select{min-height:42px}}
   /* 즐겨찾기 백업 메뉴: ‘★ 즐겨찾기’ 탭에서만 검색창 오른쪽에 ⋯ 버튼이 나타남 */
   .tp-search-row{position:relative; display:flex; align-items:flex-end; gap:6px}
   .tp-search-row .tp-search{flex:1; min-width:0}

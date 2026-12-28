@@ -53,8 +53,16 @@ let themeFavs = new Set();
 try{ themeFavs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]').map(n => THEME_RENAMED[n] || n)); }catch(e){}
 function saveThemeFavs(){ try{ localStorage.setItem(FAV_KEY, JSON.stringify([...themeFavs])); }catch(e){} }
 
-const tp = { open:true, filter:'전체', q:'' };
-const TP_FILTERS = ['전체','★', ...THEME_GROUPS];
+const themeIndex = indexThemes(THEMES);
+const recentThemes = [];
+const swatches = [
+  ['빨강','#db6259'],['주황','#ec954f'],['노랑','#e6c552'],
+  ['초록','#84b77c'],['청록','#52bcb6'],['파랑','#6899e0'],
+  ['보라','#ac88da'],['분홍','#ed90b9'],['무채색','#aea9a6']
+];
+const tpDefaults = { filter:'전체', q:'', hue:-1, soft:false, base:null };
+const tp = { open:true, ...tpDefaults };
+const TP_FILTERS = ['전체','★','최근', ...THEME_GROUPS];
 const themePicker = $('themePicker');
 themePicker.innerHTML = `
   <div class="tp-now">
@@ -69,7 +77,7 @@ themePicker.innerHTML = `
     <div class="tp-side" data-tp-tabs></div>
     <div class="tp-main">
       <div class="tp-search-row">
-        <input type="search" class="tp-search" id="tp-search" placeholder="이름 검색" autocomplete="off" />
+        <input type="search" class="tp-search" id="tp-search" aria-label="테마 이름 검색" placeholder="이름 검색" autocomplete="off" />
         <button type="button" class="tp-more" data-tp-more aria-haspopup="menu" aria-expanded="false" aria-label="즐겨찾기 백업 메뉴" hidden>&#8943;</button>
         <div class="tp-menu" data-tp-menu role="menu" hidden>
           <button type="button" role="menuitem" data-fav-act="export">즐겨찾기 JSON 내보내기</button>
@@ -80,6 +88,29 @@ themePicker.innerHTML = `
           <hr>
           <button type="button" role="menuitem" data-fav-act="clear">즐겨찾기 모두 지우기</button>
         </div>
+      </div>
+      <div class="tp-hues" role="group" aria-label="대표 색상">
+        ${swatches.map(([label,color],i) => `<button type="button" data-hue="${i}" aria-label="${label}" title="${label}" style="--swatch:${color}"></button>`).join('')}
+      </div>
+      <div class="tp-tools">
+        <select id="tp-paper" aria-label="본문 배경">
+          <option value="">본문 배경 전체</option><option value="white">흰색</option>
+          <option value="light">밝은색</option><option value="dark">어두운색</option>
+        </select>
+        <button type="button" id="tp-soft" data-tp-act="soft">저채도</button>
+        <button type="button" id="tp-like" data-tp-act="like">닮은 테마</button>
+      </div>
+      <div class="tp-tools" id="tp-reference" hidden>
+        <span id="tp-base"></span>
+        <select id="tp-mode" aria-label="추천 기준">
+          <option>전체 색감</option><option>배경 위주</option><option>대사 위주</option>
+        </select>
+        <button type="button" data-tp-act="pin">현재 테마로 변경</button>
+      </div>
+      <div class="tp-tools tp-results">
+        <span id="tp-count" role="status"></span>
+        <button type="button" data-tp-act="reset">초기화</button>
+        <button type="button" id="tp-random" data-tp-act="random">랜덤 선택</button>
       </div>
       <div class="tp-list" data-tp-list role="listbox" aria-label="테마 목록"></div>
     </div>
@@ -95,14 +126,35 @@ function themeMini(t, big){
 function tpMatches(name, filter){
   if (filter === '전체') return true;
   if (filter === '★') return themeFavs.has(name);
+  if (filter === '최근') return recentThemes.includes(name);
   return THEME_GROUP_OF[name] === filter;
 }
 function tpVisible(){
-  return Object.keys(THEMES).filter(n =>
-    (!tp.q || n.toLowerCase().includes(tp.q)) && tpMatches(n, tp.filter));
+  const paper = $('tp-paper').value;
+  const names = tp.filter==='최근' ? tp.recent : Object.keys(THEMES);
+  const matches = names.filter(name => {
+    const t = themeIndex[name];
+    return tpMatches(name,tp.filter) && name.toLowerCase().includes(tp.q)
+      && (tp.hue<0 || t.hue===tp.hue) && (!tp.soft || t.soft)
+      && (!paper || (paper==='dark' ? !t.light : t[paper]));
+  });
+  return tp.base ? rankThemes(matches,themeIndex,tp.base,$('tp-mode').selectedIndex) : matches;
+}
+function resetSearch(){
+  Object.assign(tp,tpDefaults);
+  $('tp-search').value = $('tp-paper').value = '';
+  $('tp-mode').selectedIndex = 0;
+}
+function refreshResults(){
+  repaintChips();
+  themePicker.querySelector('[data-tp-list]').scrollTop = 0;
 }
 function applyTheme(name){
   if (!THEMES[name]) return;
+  const previous = recentThemes.indexOf(name);
+  if (previous>=0) recentThemes.splice(previous,1);
+  recentThemes.unshift(name);
+  recentThemes.length = Math.min(18,recentThemes.length);
   state.theme = name;
   state.themeVars = {...THEMES[name]};
   for (const k of THEME_KEYS){
@@ -110,6 +162,13 @@ function applyTheme(name){
     const lbl = $('t-'+k+'-v'); if(lbl){ lbl.textContent = state.themeVars[k]; }
   }
   repaintChips();
+  const selected = themePicker.querySelector('.tp-cell[aria-selected="true"]');
+  if (selected && tp.open){
+    const box = themePicker.querySelector('[data-tp-list]');
+    const row = selected.getBoundingClientRect(), view = box.getBoundingClientRect();
+    if (row.top<view.top) box.scrollTop += row.top-view.top;
+    if (row.bottom>view.bottom) box.scrollTop += row.bottom-view.bottom;
+  }
   render();
 }
 // 테마 선택 UI 다시 그리기 (프리셋 불러오기 등에서도 호출)
@@ -132,11 +191,22 @@ function repaintChips(){
   }).join('');
 
   const list = tpVisible();
+  themePicker.querySelectorAll('[data-hue]').forEach(btn =>
+    btn.setAttribute('aria-pressed',Number(btn.dataset.hue)===tp.hue));
+  $('tp-soft').setAttribute('aria-pressed',tp.soft);
+  $('tp-like').setAttribute('aria-pressed',!!tp.base);
+  $('tp-like').disabled = !cur && !tp.base;
+  $('tp-reference').hidden = !tp.base;
+  $('tp-base').textContent = tp.base ? tp.base+' 기준' : '';
+  themePicker.querySelector('[data-tp-act="pin"]').disabled = !cur || cur===tp.base;
+  $('tp-count').textContent = (tp.hue<0 ? '' : swatches[tp.hue][0]+' · ')+list.length+'개';
+  $('tp-random').disabled = !list.some(n => n!==cur);
+  themePicker.querySelectorAll('.tp-arrow').forEach(btn => btn.disabled = !list.length);
   const box = themePicker.querySelector('[data-tp-list]');
   if (!list.length){
-    box.innerHTML = `<div class="tp-empty">${tp.filter==='★' && !tp.q
+    box.innerHTML = `<div class="tp-empty">${tp.filter==='★' && !themeFavs.size
       ? '즐겨찾기한 테마가 없습니다. 이름 옆 ☆를 눌러 추가하세요.'
-      : '맞는 테마가 없습니다. 검색어나 분류를 바꿔 보세요.'}</div>`;
+      : '맞는 테마가 없습니다. 검색 조건을 바꾸거나 초기화하세요.'}</div>`;
     return;
   }
   box.innerHTML = `<div class="tp-grid">${list.map(n => {
@@ -147,7 +217,8 @@ function repaintChips(){
   }).join('')}</div>`;
 }
 function tpStep(d){
-  const list = tpVisible().length ? tpVisible() : Object.keys(THEMES);
+  const list = tpVisible();
+  if (!list.length) return;
   let i = list.indexOf(state.theme);
   i = i < 0 ? 0 : (i + d + list.length) % list.length;
   applyTheme(list[i]);
@@ -156,11 +227,32 @@ themePicker.addEventListener('click', e=>{
   if (e.target.closest('[data-tp-more]')){ favMenu(themePicker.querySelector('[data-tp-menu]').hidden); return; }
   const favAct = e.target.closest('[data-fav-act]');
   if (favAct){ favMenu(false); favAction(favAct.dataset.favAct); return; }
+  const swatch = e.target.closest('[data-hue]');
+  if (swatch){
+    const hue = Number(swatch.dataset.hue);
+    tp.hue = tp.hue===hue ? -1 : hue;
+    refreshResults(); return;
+  }
   const act = e.target.closest('[data-tp-act]');
   if (act){
-    if (act.dataset.tpAct === 'toggle'){ tp.open = !tp.open; repaintChips(); }
-    else tpStep(act.dataset.tpAct === 'next' ? 1 : -1);
-    return;
+    switch (act.dataset.tpAct){
+      case 'toggle': tp.open = !tp.open; repaintChips(); return;
+      case 'prev': return tpStep(-1);
+      case 'next': return tpStep(1);
+      case 'reset': resetSearch(); break;
+      case 'soft': tp.soft = !tp.soft; break;
+      case 'like':
+        if (tp.base) tp.base = null;
+        else { resetSearch(); tp.base = state.theme; }
+        break;
+      case 'pin': tp.base = state.theme; break;
+      case 'random': {
+        const pool = tpVisible().filter(n => n!==state.theme);
+        if (pool.length) applyTheme(pool[Math.floor(Math.random()*pool.length)]);
+        return;
+      }
+    }
+    refreshResults(); return;
   }
   const star = e.target.closest('[data-tp-star]');
   if (star){
@@ -169,11 +261,18 @@ themePicker.addEventListener('click', e=>{
     saveThemeFavs(); repaintChips(); return;
   }
   const tab = e.target.closest('[data-tp-filter]');
-  if (tab){ tp.filter = tab.dataset.tpFilter; repaintChips(); return; }
+  if (tab){
+    tp.filter = tab.dataset.tpFilter;
+    // 탐색 중에는 순서를 유지하고 최근 탭을 다시 열 때 갱신한다.
+    if (tp.filter==='최근') tp.recent = recentThemes.slice();
+    refreshResults(); return;
+  }
   const cell = e.target.closest('[data-tp-theme]');
   if (cell) applyTheme(cell.dataset.tpTheme);
 });
-$('tp-search').addEventListener('input', e=>{ tp.q = e.target.value.trim().toLowerCase(); repaintChips(); });
+$('tp-search').addEventListener('input', e=>{ tp.q = e.target.value.trim().toLowerCase(); refreshResults(); });
+$('tp-paper').addEventListener('change', refreshResults);
+$('tp-mode').addEventListener('change', refreshResults);
 
 /* ---------- 즐겨찾기 백업 ----------
    즐겨찾기는 이 브라우저에만 저장되므로, 테마 이름 목록을 JSON 파일이나 복사용 코드로 옮긴다.
@@ -258,6 +357,7 @@ THEME_KEYS.forEach(k=>{
 
 /* ---------- INPUT WIRING ---------- */
 document.querySelectorAll('main input:not(#autoSave), main select, main textarea').forEach(el=>{
+  if (themePicker.contains(el)) return;
   el.addEventListener('input', render);
   el.addEventListener('change', render);
 });
