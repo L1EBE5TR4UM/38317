@@ -13,6 +13,7 @@ $('tabs').addEventListener('click', (e)=>{
   document.querySelectorAll('[data-pane]').forEach(p=>{
     p.style.display = (p.dataset.pane===tab) ? '' : 'none';
   });
+  if (tab==='styles') updatePhotoThemes();
 });
 /* TYPE 선택 (접이식): #typeBtn을 누르면 툴바 아래 #typeToggle 목록이 펼쳐지고, 고르면 접힘 */
 function syncTypeUI(){
@@ -74,8 +75,12 @@ themePicker.innerHTML = `
     </div>
   </div>
   <div id="tp-similar">
-    <button type="button" id="tp-expand" aria-expanded="false" aria-controls="tp-picks">비슷한 테마 보기</button>
-    <div id="tp-picks" role="group" aria-label="비슷한 테마" hidden></div>
+    <button type="button" id="tp-expand" aria-expanded="false" aria-controls="tp-picks">사진에 어울리는 테마 보기</button>
+    <div id="tp-picks" role="group" aria-label="사진에 어울리는 테마" hidden></div>
+    <div id="tp-photo-info" hidden>
+      <span id="tp-photo-status" role="status"></span>
+      <input id="tp-photo-file" type="file" accept="image/*" aria-label="추천용 사진 선택" hidden>
+    </div>
   </div>
   <div class="tp-body">
     <div class="tp-side" data-tp-tabs></div>
@@ -119,30 +124,76 @@ function themeMini(t, big){
     + `<span class="tp-l" style="background:${t.hl2 || t.hl}"></span>`
     + `<span class="tp-dot" style="background:${t.accent}"></span></span>`;
 }
-// 추천은 검색 조건과 독립적으로 현재 테마의 전체 색감만 비교한다.
-function updateSimilarThemes(){
-  const picks = $('tp-picks');
-  if (picks.hidden || $('tp-similar').hidden || picks.dataset.base===state.theme) return;
-  const names = rankThemes(Object.keys(THEMES),themeIndex,state.theme).slice(0,6);
-  names.forEach((name,i) => {
-    // 선택 후에도 같은 위치에 키보드 포커스를 유지한다.
-    const button = picks.children[i] || picks.appendChild(document.createElement('button'));
-    button.type = 'button';
-    button.dataset.tpTheme = name;
-    const t = THEMES[name];
-    const colors = [t.outerBg,t.card,t.hl,t.hl2 || t.hl,t.accent];
-    button.innerHTML = '<span class="tp-strip" aria-hidden="true">'
-      + colors.map(c => `<span style="background:${c}"></span>`).join('')
-      + '</span>' + escapeHtml(name);
-  });
-  picks.dataset.base = state.theme;
+// 사진이 바뀔 때만 다시 분석한다. 테마 선택과 검색은 추천 순서에 영향을 주지 않는다.
+let photoSource;
+let photoRequest = 0;
+function markPhotoChoice(){
+  for (const button of $('tp-picks').children){
+    button.setAttribute('aria-pressed',button.dataset.tpTheme===state.theme);
+  }
 }
+
+async function updatePhotoThemes(file){
+  const picks = $('tp-picks');
+  if (picks.hidden || !tp.open || themePicker.closest('[data-pane]').style.display==='none') return;
+  const src = state.type==='E'
+    ? $('f-u-img').value.trim() || $('f-c-img').value.trim()
+    : $('f-usehero').checked ? $('f-img').value.trim() : '';
+  if (!file && src===photoSource) return;
+  photoSource = src;
+  const request = ++photoRequest;
+  const status = $('tp-photo-status');
+  const input = $('tp-photo-file');
+  if (!file) input.value = '';
+  picks.replaceChildren();
+  input.hidden = true;
+  if (!file && !src){
+    status.textContent = '추천에 사용할 사진을 선택하세요.';
+    input.hidden = false;
+    return;
+  }
+  status.textContent = '사진의 색을 분석하고 있습니다.';
+  const local = file && URL.createObjectURL(file);
+  try{
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.src = local || src;
+    await image.decode();
+    if (request!==photoRequest) return;
+    const names = photoThemes(image,themeIndex);
+    for (const name of names){
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.tpTheme = name;
+      const t = THEMES[name];
+      const colors = [t.outerBg,t.card,t.hl,t.hl2 || t.hl,t.accent];
+      button.innerHTML = '<span class="tp-strip" aria-hidden="true">'
+        + colors.map(c => `<span style="background:${c}"></span>`).join('')
+        + '</span>' + escapeHtml(name);
+      picks.appendChild(button);
+    }
+    markPhotoChoice();
+    status.textContent = file ? '기기에서 선택한 사진 기준' : '';
+    input.hidden = !file;
+  }catch{
+    if (request!==photoRequest) return;
+    status.textContent = '사진을 분석할 수 없습니다. 기기에서 사진을 선택하세요.';
+    input.hidden = false;
+  }finally{
+    if (local) URL.revokeObjectURL(local);
+  }
+}
+$('tp-photo-file').addEventListener('change',e=>{
+  const file = e.target.files[0];
+  if (file) updatePhotoThemes(file);
+});
 $('tp-expand').addEventListener('click', e=>{
   const picks = $('tp-picks');
   picks.hidden = !picks.hidden;
+  $('tp-photo-info').hidden = picks.hidden;
   e.currentTarget.setAttribute('aria-expanded', !picks.hidden);
-  e.currentTarget.textContent = picks.hidden ? '비슷한 테마 보기' : '비슷한 테마 접기';
-  updateSimilarThemes();
+  e.currentTarget.textContent = picks.hidden ? '사진에 어울리는 테마 보기' : '사진에 어울리는 테마 접기';
+  updatePhotoThemes();
 });
 
 function tpMatches(name, filter){
@@ -201,8 +252,9 @@ function repaintChips(){
   themePicker.querySelector('.tp-name small').textContent = tp.open ? '접기 ▴' : '펼치기 ▾';
   themePicker.querySelector('.tp-name').setAttribute('aria-expanded', tp.open);
   themePicker.querySelector('.tp-body').hidden = !tp.open;
-  $('tp-similar').hidden = !tp.open || !cur;
-  updateSimilarThemes();
+  $('tp-similar').hidden = !tp.open;
+  markPhotoChoice();
+  updatePhotoThemes();
   // 즐겨찾기 백업 메뉴(⋯)는 ‘★ 즐겨찾기’ 탭에서만 보임
   themePicker.querySelector('[data-tp-more]').hidden = tp.filter !== '★';
   if (tp.filter !== '★') favMenu(false);
@@ -451,6 +503,7 @@ function render(){
   $('previewFrame').style.background = previewTransparentC ? '#ffffff' : '';
   $('previewFrame').innerHTML = html;
   $('outputCode').textContent = html;
+  updatePhotoThemes();
   drafts?.schedule();
 }
 
