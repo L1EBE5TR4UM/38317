@@ -28,9 +28,9 @@ function indexThemes(themes){
   }));
 }
 
-function rankThemes(names,index,base,mode){
+function rankThemes(names,index,base){
   // 바깥 배경, 본문, 대사, 속마음, 강조색 순
-  const weights = [[3,3,2,1,2],[4,4,0,0,0],[0,0,4,3,0]][mode];
+  const weights = [3,3,2,1,2];
   const reference = index[base].colors;
   return names.filter(n => n!==base).map(name => {
     const distance = index[name].colors.reduce((sum,c,i) => {
