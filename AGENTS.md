@@ -29,6 +29,7 @@ index.html        화면 구조 (입력란, 탭, 미리보기)
 css/style.css     편집 화면 디자인
 js/utils.js       공용 함수
 js/themes.js      테마 데이터
+js/theme-search.js 테마 색상 분류와 유사도 정렬
 js/builder.js     로그 HTML 생성
 js/drafts.js      임시 저장과 복구 (app.js 바로 앞에서 로드)
 js/app.js         화면 조작·프리셋·첫 실행 (반드시 마지막에 로드)
@@ -38,7 +39,7 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 ```
 
 ### 동작 흐름
-1. 브라우저가 `utils → themes → builder → drafts → app` 순서로 스크립트를 불러온다.
+1. 브라우저가 `utils → themes → theme-search → builder → drafts → app` 순서로 스크립트를 불러온다.
 2. `app.js`가 기본 상태(`state`: 현재 TYPE·테마·색)를 만들고 버튼과 입력란에 이벤트를 연결한다.
 3. 입력이 바뀔 때마다 `render()`가 `buildHTML()`(builder.js)을 호출한다.
 4. `buildHTML()`은 `state`와 입력란 값을 읽어 블로그용 HTML 문자열을 만든다.
@@ -47,13 +48,14 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 ### 파일별 상세
 - **`js/utils.js`**: `$(id)`, `escapeHtml`, `eqToken`(문자열로 짧은 고유값 생성), `hexToRgba`, `relLuminance`, `contrastRatio`, `readableInk`(배경색 위에서 읽히는 글자색 선택), `mixHex`, `toneInk`(색조를 살려 대비를 맞춘 글자색).
 - **`js/themes.js`**: `THEMES`, `THEME_GROUPS`, `THEME_GROUP_OF`, `THEME_RENAMED`(바뀐 테마 이름), `THEME_KEYS`. 데이터만 있고 실행 코드는 없다.
+- **`js/theme-search.js`**: OKLab에서 채도가 가장 높은 대표색으로 색상과 저채도를 분류합니다. 닮은 테마는 기준 테마의 원래 색과 비교해 전체·배경·대사별로 정렬합니다. 최근 선택 18개는 페이지를 여는 동안만 유지합니다.
 - **`js/builder.js`**: `processInline`(따옴표·강조 등 본문 꾸밈), `buildHTML`(TYPE별 전체 HTML), `buildCoverC`(C TYPE 표지), `buildTypeD`(D TYPE 전체), `buildTypeF`·`fQuoteInks`(F TYPE 전체, 대사·속마음을 글자색으로). 실행 코드 없이 함수만 정의한다. `state`는 `app.js`에 있지만 함수가 호출될 때 읽으므로 문제없다.
 - **`js/app.js`**: `state`, 탭·TYPE 전환(접이식 메뉴, `syncTypeUI()`), 테마 선택 메뉴(즐겨찾기는 `localStorage`의 `log-library-theme-favs`, ‘★ 즐겨찾기’ 탭의 ⋯ 메뉴로 JSON·코드 백업과 가져오기), 스마트 따옴표, `render`, 복사 버튼, 프리셋 저장·불러오기·내보내기.
 
 ## 3. 꼭 지킬 규칙
 
 ### 3-1. 스크립트 순서
-`js/app.js`는 `index.html`의 `<script>` 중 **맨 마지막**에 둡니다. `app.js`는 불러오자마자 `THEMES.Default`를 읽고 `render()`를 실행하므로, 그 전에 다른 파일이 모두 불려 와 있어야 합니다. 나머지 네 파일은 정의만 하므로 서로 순서는 상관없습니다(실제 테스트로 확인함). 새 JS 파일은 `app.js` 위에 추가하고, 불러오자마자 실행되는 코드는 넣지 않습니다.
+`js/app.js`는 `index.html`의 `<script>` 중 **맨 마지막**에 둡니다. `app.js`는 불러오자마자 `THEMES.Default`를 읽고 `render()`를 실행하므로, 그 전에 다른 파일이 모두 불려 와 있어야 합니다. 나머지 다섯 파일은 정의만 하므로 서로 순서는 상관없습니다(실제 테스트로 확인함). 새 JS 파일은 `app.js` 위에 추가하고, 불러오자마자 실행되는 코드는 넣지 않습니다.
 
 ### 3-2. 경로
 - `css/style.css` 안에서는 `../assets/...`
@@ -132,6 +134,7 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 - [ ] `index.html`을 브라우저로 열었을 때 콘솔 오류가 없다
 - [ ] TYPE A·B·C·D·E·F 미리보기와 생성 코드가 모두 나온다
 - [ ] 테마를 바꾸면 미리보기 색이 바뀐다
+- [ ] 색상·본문 배경·저채도와 이름 검색, 랜덤 선택, 닮은 테마 기준 변경, 초기화가 작동한다
 - [ ] 저장해 둔 프리셋을 불러와도 값이 들어간다
 - [ ] Copy 버튼이 작동한다
 - [ ] 휴대폰 폭(약 400px)에서도 편집 화면과 미리보기가 깨지지 않는다
