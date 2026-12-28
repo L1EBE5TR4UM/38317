@@ -167,9 +167,13 @@
     padding:9px 2px; color:var(--accent); background:none}
   #tp-expand::after{content:'▾'}
   #tp-expand[aria-expanded=true]::after{content:'▴'}
-  #tp-picks:not([hidden]){display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding-bottom:12px}
+  #tp-photo-info{font-size:12px; color:var(--ink-dim); overflow-wrap:anywhere}
+  #tp-photo-file{display:block; max-width:100%; margin:6px 0 12px}
+  #tp-photo-file[hidden], #tp-picks:empty{display:none}
+  #tp-picks:not([hidden]):not(:empty){display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding-bottom:12px}
   #tp-picks button{display:grid; align-content:start; gap:5px; background:var(--btn-2); color:var(--ink);
     padding:7px; border-radius:6px; overflow-wrap:anywhere}
+  #tp-picks button[aria-pressed="true"]{outline:2px solid var(--accent); outline-offset:-2px; color:var(--accent)}
   #tp-picks button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
   .tp-strip{display:grid; grid-template-columns:3fr 2fr 2fr 2fr 1fr; height:19px; border-radius:4px; overflow:hidden}
   @media (pointer:coarse){ #tp-expand{min-height:44px} }

@@ -48,7 +48,7 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 ### 파일별 상세
 - **`js/utils.js`**: `$(id)`, `escapeHtml`, `eqToken`(문자열로 짧은 고유값 생성), `hexToRgba`, `relLuminance`, `contrastRatio`, `readableInk`(배경색 위에서 읽히는 글자색 선택), `mixHex`, `toneInk`(색조를 살려 대비를 맞춘 글자색).
 - **`js/themes.js`**: `THEMES`, `THEME_GROUPS`, `THEME_GROUP_OF`, `THEME_RENAMED`(바뀐 테마 이름), `THEME_KEYS`. 데이터만 있고 실행 코드는 없다.
-- **`js/theme-search.js`**: OKLab에서 채도가 가장 높은 대표색으로 색상과 저채도를 분류합니다. ‘비슷한 테마 보기’를 펼치면 검색 조건과 별개로 현재 테마의 원래 전체 색감과 가까운 다른 테마 6개를 보여 줍니다. 선택할 때마다 추천을 갱신합니다. 최근 선택 18개는 페이지를 여는 동안만 유지합니다.
+- **`js/theme-search.js`**: OKLab에서 채도가 가장 높은 대표색으로 색상과 저채도를 분류합니다. ‘사진에 어울리는 테마 보기’를 펼치면 대표 사진(인물 소개는 첫 번째로 주소가 있는 사진)의 전체 색감과 가장자리 색을 브라우저에서 분석합니다. 사진을 읽을 수 없으면 기기에서 추천용 파일을 선택할 수 있습니다. 사진이 같으면 테마 선택과 검색에 관계없이 추천 6개와 순서를 유지합니다. 최근 선택 18개는 페이지를 여는 동안만 유지합니다.
 - **`js/builder.js`**: `processInline`(따옴표·강조 등 본문 꾸밈), `buildHTML`(TYPE별 전체 HTML), `buildCoverC`(C TYPE 표지), `buildTypeD`(D TYPE 전체), `buildTypeF`·`fQuoteInks`(F TYPE 전체, 대사·속마음을 글자색으로). 실행 코드 없이 함수만 정의한다. `state`는 `app.js`에 있지만 함수가 호출될 때 읽으므로 문제없다.
 - **`js/app.js`**: `state`, 탭·TYPE 전환(접이식 메뉴, `syncTypeUI()`), 테마 선택 메뉴(즐겨찾기는 `localStorage`의 `log-library-theme-favs`, ‘★ 즐겨찾기’ 탭의 ⋯ 메뉴로 JSON·코드 백업과 가져오기), 스마트 따옴표, `render`, 복사 버튼, 프리셋 저장·불러오기·내보내기.
 
@@ -134,7 +134,7 @@ CLAUDE.md         @AGENTS.md 한 줄 (Claude Code용 연결)
 - [ ] `index.html`을 브라우저로 열었을 때 콘솔 오류가 없다
 - [ ] TYPE A·B·C·D·E·F 미리보기와 생성 코드가 모두 나온다
 - [ ] 테마를 바꾸면 미리보기 색이 바뀐다
-- [ ] 색상·본문 배경·저채도와 이름 검색, 랜덤 선택, 비슷한 테마 펼치기·선택·접기, 초기화가 작동한다
+- [ ] 색상·본문 배경·저채도와 이름 검색, 랜덤 선택, 사진 추천 펼치기·목록 안팎 선택 시 6개 순서 유지·사진 변경 시 갱신·접기, 초기화가 작동한다
 - [ ] 저장해 둔 프리셋을 불러와도 값이 들어간다
 - [ ] Copy 버튼이 작동한다
 - [ ] 휴대폰 폭(약 400px)에서도 편집 화면과 미리보기가 깨지지 않는다
