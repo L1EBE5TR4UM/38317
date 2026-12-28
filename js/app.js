@@ -257,7 +257,7 @@ THEME_KEYS.forEach(k=>{
 }));
 
 /* ---------- INPUT WIRING ---------- */
-document.querySelectorAll('main input, main select, main textarea').forEach(el=>{
+document.querySelectorAll('main input:not(#autoSave), main select, main textarea').forEach(el=>{
   el.addEventListener('input', render);
   el.addEventListener('change', render);
 });

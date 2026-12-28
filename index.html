@@ -15,12 +15,6 @@
 <header>
   <h1>LOG LIBRARY</h1>
   <p class="header-sub">Last Updated &middot; December 28, 2026</p>
-  <details id="drafts">
-    <summary>임시 저장 · <span id="draftStatus" role="status"></span></summary>
-    <label><input type="checkbox" id="autoSave" checked> 자동 저장</label>
-    <div>이 브라우저에만 최근 3개를 보관합니다. 자동 저장을 꺼도 기존 기록은 유지됩니다.</div>
-    <div id="draftList"></div>
-  </details>
 </header>
 
 <main>
@@ -201,18 +195,26 @@ She laughs—pink silk catching the sun. "Playfulness," I whisper, "masks a code
           <code>[[[메시지 내용 00:39 상대방]]]</code> → 회색 버블 (받은 메시지)<br>
           <span style="color:var(--ink-mute); font-size:11.5px;">※ 둘 다 가운데 정렬. 시간은 <code>HH:MM</code> 형식, 이름은 마지막 단어. 그 사이는 모두 메시지 본문.</span>
         </div>
-        <label class="check" style="margin-top:12px">
-          <input id="f-indent" type="checkbox" /> 각 문단 첫 줄 들여쓰기
-        </label>
-        <label class="check" style="margin-top:8px">
-          <input id="f-justify" type="checkbox" checked /> 양쪽 정렬 (text-align: justify)
-        </label>
-        <label class="check" style="margin-top:8px">
-          <input id="f-smartquote" type="checkbox" checked /> 스마트 따옴표 / 말줄임표 자동 변환 (<code>"</code>→<code>“ ”</code>, <code>'</code>→<code>‘ ’</code>, <code>...</code>→<code>…</code>)
-        </label>
-        <label class="check abc-only not-f" style="margin-top:8px">
-          <input id="f-boxscroll" type="checkbox" checked /> 박스 스크롤 <span style="opacity:.7">(카드 높이 고정, 본문만 스크롤)</span>
-        </label>
+        <div class="text-options">
+          <label class="check">
+            <input id="f-indent" type="checkbox" /> 각 문단 첫 줄 들여쓰기
+          </label>
+          <label class="check" style="margin-top:8px">
+            <input id="f-justify" type="checkbox" checked /> 양쪽 정렬 (text-align: justify)
+          </label>
+          <label class="check" style="margin-top:8px">
+            <input id="f-smartquote" type="checkbox" checked /> <span>스마트 따옴표 / 말줄임표 자동 변환 (<code>"</code>→<code>“ ”</code>, <code>'</code>→<code>‘ ’</code>, <code>...</code>→<code>…</code>)</span>
+          </label>
+          <label class="check abc-only not-f" style="margin-top:8px">
+            <input id="f-boxscroll" type="checkbox" checked /> 박스 스크롤 <span style="opacity:.7">(카드 높이 고정, 본문만 스크롤)</span>
+          </label>
+          <details id="drafts">
+            <summary>임시 저장 · <span id="draftStatus" role="status"></span></summary>
+            <label><input type="checkbox" id="autoSave" checked> 자동 저장</label>
+            <div>이 브라우저에만 최근 3개를 보관합니다. 자동 저장을 꺼도 기존 기록은 유지됩니다.</div>
+            <div id="draftList"></div>
+          </details>
+        </div>
       </div>
     </div>
 

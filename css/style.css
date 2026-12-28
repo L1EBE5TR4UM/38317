@@ -266,8 +266,10 @@
 
   input[type=range]{width:100%; accent-color:var(--accent)}
 
-  #drafts{max-width:520px;margin:16px auto 0;color:var(--ink-dim);font-size:13px;line-height:1.7}
-  #drafts summary{cursor:pointer;color:var(--accent)}
+  .text-options{margin-top:12px}
+  .text-options .check input{flex:none}
+  #drafts{margin-top:10px;color:var(--ink-dim);font-size:13px;line-height:1.7}
+  #drafts summary{text-align:right;cursor:pointer;color:var(--accent)}
   #drafts[open]{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left}
   #drafts label{display:flex;align-items:center;gap:6px;margin:10px 0 2px;color:var(--ink)}
   #draftList section{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;overflow-wrap:anywhere}
