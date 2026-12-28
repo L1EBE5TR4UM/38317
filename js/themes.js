@@ -2836,6 +2836,104 @@ const THEMES = {
     muted:'#252129',
     title:'#ffffff', subtitle:'#edded2', char:'#d6b69c'
   },
+  Nectar: {
+    outerBg:'#ffc67a', card:'#ffffff', text:'#000000',
+    hl:'#ffc999', hl2:'#ffe7d1',
+    accent:'#603270', accentText:'#ffffff',
+    muted:'#572849',
+    title:'#ffeede', subtitle:'#ffffff', char:'#ffeede'
+  },
+  Brioche: {
+    outerBg:'#f6d3ac', card:'#ffffff', text:'#000000',
+    hl:'#efb28b', hl2:'#f8dccb',
+    accent:'#2543aa', accentText:'#ffffff',
+    muted:'#343461',
+    title:'#fae6da', subtitle:'#ffffff', char:'#fae6da'
+  },
+  Saffron: {
+    outerBg:'#753619', card:'#ffffff', text:'#000000',
+    hl:'#ffd06e', hl2:'#ffeabe',
+    accent:'#bce9ee', accentText:'#000000',
+    muted:'#482617',
+    title:'#fff0d1', subtitle:'#ffffff', char:'#fff0d1'
+  },
+  Bonbon: {
+    outerBg:'#ffd7d1', card:'#ffffff', text:'#000000',
+    hl:'#ffd57b', hl2:'#ffecc4',
+    accent:'#b82859', accentText:'#ffffff',
+    muted:'#792343',
+    title:'#fff2d5', subtitle:'#ffffff', char:'#fff2d5'
+  },
+  Honeydew: {
+    outerBg:'#c9d99a', card:'#ffffff', text:'#000000',
+    hl:'#ffe791', hl2:'#fff4ce',
+    accent:'#3f375e', accentText:'#ffffff',
+    muted:'#403452',
+    title:'#fff7dc', subtitle:'#ffffff', char:'#fff7dc'
+  },
+  Daisy: {
+    outerBg:'#f9dc61', card:'#ffffff', text:'#000000',
+    hl:'#ffe99e', hl2:'#fff5d3',
+    accent:'#085969', accentText:'#ffffff',
+    muted:'#114650',
+    title:'#fff8e0', subtitle:'#ffffff', char:'#fff8e0'
+  },
+  Basil: {
+    outerBg:'#235441', card:'#ffffff', text:'#000000',
+    hl:'#a7d583', hl2:'#d7ecc7',
+    accent:'#ffc5a0', accentText:'#000000',
+    muted:'#16362b',
+    title:'#e3f2d7', subtitle:'#ffffff', char:'#e3f2d7'
+  },
+  Thyme: {
+    outerBg:'#839965', card:'#ffffff', text:'#000000',
+    hl:'#c9e9ab', hl2:'#e7f5d9',
+    accent:'#441d34', accentText:'#ffffff',
+    muted:'#361528',
+    title:'#eef8e4', subtitle:'#ffffff', char:'#eef8e4'
+  },
+  Reed: {
+    outerBg:'#f1dfb9', card:'#ffffff', text:'#000000',
+    hl:'#bbcf9d', hl2:'#e0e9d3',
+    accent:'#284874', accentText:'#ffffff',
+    muted:'#283b4a',
+    title:'#e9f0e0', subtitle:'#ffffff', char:'#e9f0e0'
+  },
+  Aloe: {
+    outerBg:'#9edbc8', card:'#ffffff', text:'#000000',
+    hl:'#9ccdc4', hl2:'#d2e8e4',
+    accent:'#552c79', accentText:'#ffffff',
+    muted:'#46335b',
+    title:'#dfefec', subtitle:'#ffffff', char:'#dfefec'
+  },
+  Breeze: {
+    outerBg:'#ebdafe', card:'#ffffff', text:'#000000',
+    hl:'#9edcff', hl2:'#d3efff',
+    accent:'#31579a', accentText:'#ffffff',
+    muted:'#253b67',
+    title:'#e0f4ff', subtitle:'#ffffff', char:'#e0f4ff'
+  },
+  Polar: {
+    outerBg:'#415975', card:'#ffffff', text:'#000000',
+    hl:'#b6d7e4', hl2:'#deedf3',
+    accent:'#dbf795', accentText:'#000000',
+    muted:'#20324a',
+    title:'#e8f2f6', subtitle:'#ffffff', char:'#e8f2f6'
+  },
+  Quill: {
+    outerBg:'#373842', card:'#ffffff', text:'#000000',
+    hl:'#b7b2ca', hl2:'#dfdce7',
+    accent:'#ffee92', accentText:'#000000',
+    muted:'#262133',
+    title:'#e8e6ee', subtitle:'#ffffff', char:'#e8e6ee'
+  },
+  Cameo: {
+    outerBg:'#644b41', card:'#ffffff', text:'#000000',
+    hl:'#e2bbbb', hl2:'#f2e0e0',
+    accent:'#ffe1a3', accentText:'#000000',
+    muted:'#392521',
+    title:'#f6e9e9', subtitle:'#ffffff', char:'#f6e9e9'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -2901,6 +2999,20 @@ const THEME_GROUP_OF = {
   'Silver Film':'레트로',
   'Ink Letter':'다크',
   'Night Study':'다크',
+  Nectar:'비비드',
+  Brioche:'레트로',
+  Saffron:'다크',
+  Bonbon:'파스텔',
+  Honeydew:'내추럴',
+  Daisy:'비비드',
+  Basil:'다크',
+  Thyme:'내추럴',
+  Reed:'내추럴',
+  Aloe:'내추럴',
+  Breeze:'파스텔',
+  Polar:'다크',
+  Quill:'다크',
+  Cameo:'다크',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
