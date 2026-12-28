@@ -2934,6 +2934,90 @@ const THEMES = {
     muted:'#392521',
     title:'#f6e9e9', subtitle:'#ffffff', char:'#f6e9e9'
   },
+  Mimosa: {
+    outerBg:'#ffe38c', card:'#ffffff', text:'#000000',
+    hl:'#ffc570', hl2:'#ffe5bf',
+    accent:'#27366d', accentText:'#ffffff',
+    muted:'#323459',
+    title:'#ffecd1', subtitle:'#ffffff', char:'#ffecd1'
+  },
+  Caramel: {
+    outerBg:'#9b5224', card:'#ffffff', text:'#000000',
+    hl:'#ffad76', hl2:'#ffdac1',
+    accent:'#f7fac0', accentText:'#000000',
+    muted:'#522c19',
+    title:'#ffe5d3', subtitle:'#ffffff', char:'#ffe5d3'
+  },
+  Flan: {
+    outerBg:'#ffe7bb', card:'#ffffff', text:'#000000',
+    hl:'#ffae61', hl2:'#ffdbb8',
+    accent:'#004381', accentText:'#ffffff',
+    muted:'#263d59',
+    title:'#ffe5cc', subtitle:'#ffffff', char:'#ffe5cc'
+  },
+  Croissant: {
+    outerBg:'#f9d991', card:'#ffffff', text:'#000000',
+    hl:'#dfad88', hl2:'#f1dac9',
+    accent:'#763855', accentText:'#ffffff',
+    muted:'#653848',
+    title:'#f5e5d9', subtitle:'#ffffff', char:'#f5e5d9'
+  },
+  Corn: {
+    outerBg:'#bfc7eb', card:'#ffffff', text:'#000000',
+    hl:'#ffe27c', hl2:'#fff2c4',
+    accent:'#6c320c', accentText:'#ffffff',
+    muted:'#473345',
+    title:'#fff6d5', subtitle:'#ffffff', char:'#fff6d5'
+  },
+  Bayou: {
+    outerBg:'#1d5050', card:'#ffffff', text:'#000000',
+    hl:'#a8d2ef', hl2:'#d8ebf8',
+    accent:'#dddd9c', accentText:'#000000',
+    muted:'#153335',
+    title:'#e3f1fa', subtitle:'#ffffff', char:'#e3f1fa'
+  },
+  Sable: {
+    outerBg:'#573729', card:'#ffffff', text:'#000000',
+    hl:'#d4ab87', hl2:'#ecd9c9',
+    accent:'#a8db95', accentText:'#000000',
+    muted:'#352520',
+    title:'#f1e4d9', subtitle:'#ffffff', char:'#f1e4d9'
+  },
+  Cacao: {
+    outerBg:'#33261e', card:'#ffffff', text:'#000000',
+    hl:'#e2c999', hl2:'#f2e7d1',
+    accent:'#e1aacc', accentText:'#000000',
+    muted:'#251a16',
+    title:'#f6eede', subtitle:'#ffffff', char:'#f6eede'
+  },
+  Toffee: {
+    outerBg:'#deac81', card:'#ffffff', text:'#000000',
+    hl:'#e5bfae', hl2:'#f3e2db',
+    accent:'#5a347e', accentText:'#ffffff',
+    muted:'#492c50',
+    title:'#f7ebe5', subtitle:'#ffffff', char:'#f7ebe5'
+  },
+  Shell: {
+    outerBg:'#ffe8c9', card:'#ffffff', text:'#000000',
+    hl:'#e5a9a3', hl2:'#f3d8d6',
+    accent:'#44327d', accentText:'#ffffff',
+    muted:'#433158',
+    title:'#f7e3e2', subtitle:'#ffffff', char:'#f7e3e2'
+  },
+  Eclipse: {
+    outerBg:'#25213c', card:'#ffffff', text:'#000000',
+    hl:'#d4c0e5', hl2:'#ece3f3',
+    accent:'#fcbc83', accentText:'#000000',
+    muted:'#1e1832',
+    title:'#f1ebf7', subtitle:'#ffffff', char:'#f1ebf7'
+  },
+  Twill: {
+    outerBg:'#a19aa8', card:'#ffffff', text:'#000000',
+    hl:'#d4bcbd', hl2:'#ece1e1',
+    accent:'#153f56', accentText:'#ffffff',
+    muted:'#23323f',
+    title:'#f1eaea', subtitle:'#ffffff', char:'#f1eaea'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -3013,6 +3097,18 @@ const THEME_GROUP_OF = {
   Polar:'다크',
   Quill:'다크',
   Cameo:'다크',
+  Mimosa:'비비드',
+  Caramel:'내추럴',
+  Flan:'파스텔',
+  Croissant:'내추럴',
+  Corn:'레트로',
+  Bayou:'다크',
+  Sable:'다크',
+  Cacao:'다크',
+  Toffee:'내추럴',
+  Shell:'파스텔',
+  Eclipse:'다크',
+  Twill:'내추럴',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
