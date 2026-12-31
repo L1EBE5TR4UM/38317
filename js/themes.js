@@ -3228,6 +3228,104 @@ const THEMES = {
     muted:'#68401e',
     title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
   },
+  'Sugar Cube': {
+    outerBg:'#ffe8f6', card:'#fffefe', text:'#000000', blackBody:true,
+    hl:'#c1baff', hl2:'#b3f4de',
+    accent:'#4d3167', accentText:'#ffffff',
+    muted:'#4d3167',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Pink Lemon': {
+    outerBg:'#fbd1df', card:'#fffdf1', text:'#000000', blackBody:true,
+    hl:'#ffe689', hl2:'#f9dfef',
+    accent:'#b83558', accentText:'#ffffff',
+    muted:'#b83558',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Meringue': {
+    outerBg:'#fff2ad', card:'#fffcf9', text:'#000000', blackBody:true,
+    hl:'#ffc5be', hl2:'#ffe5ac',
+    accent:'#854947', accentText:'#ffffff',
+    muted:'#854947',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Soft Serve': {
+    outerBg:'#e1f4fc', card:'#fff8fa', text:'#000000', blackBody:true,
+    hl:'#f3d0da', hl2:'#f4e5ac',
+    accent:'#175779', accentText:'#ffffff',
+    muted:'#175779',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Moon Milk': {
+    outerBg:'#dedeee', card:'#fefeff', text:'#000000', blackBody:true,
+    hl:'#d4ceea', hl2:'#f8ebbe',
+    accent:'#393565', accentText:'#ffffff',
+    muted:'#393565',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Spring Tide': {
+    outerBg:'#c8d6f4', card:'#f4fcff', text:'#000000', blackBody:true,
+    hl:'#a8e6dd', hl2:'#d5d3fd',
+    accent:'#364394', accentText:'#ffffff',
+    muted:'#364394',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Mint Candy': {
+    outerBg:'#a9f1e1', card:'#f4fffd', text:'#000000', blackBody:true,
+    hl:'#c3f6cd', hl2:'#c7daff',
+    accent:'#086055', accentText:'#ffffff',
+    muted:'#086055',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Sand Dollar': {
+    outerBg:'#e4cbb5', card:'#fffcf7', text:'#000000', blackBody:true,
+    hl:'#d6beb4', hl2:'#f2dbc0',
+    accent:'#6a433f', accentText:'#ffffff',
+    muted:'#6a433f',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'White Oak': {
+    outerBg:'#b59669', card:'#fff9e8', text:'#000000', blackBody:true,
+    hl:'#e6ca94', hl2:'#e0dbbf',
+    accent:'#624328', accentText:'#ffffff',
+    muted:'#624328',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Oyster': {
+    outerBg:'#c8c1b5', card:'#fbfaf2', text:'#000000', blackBody:true,
+    hl:'#d3cbbc', hl2:'#e4d3ce',
+    accent:'#363832', accentText:'#ffffff',
+    muted:'#363832',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Station Wagon': {
+    outerBg:'#477678', card:'#fff4d9', text:'#000000', blackBody:true,
+    hl:'#9cd2c7', hl2:'#ffb170',
+    accent:'#a12d17', accentText:'#ffffff',
+    muted:'#a12d17',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'School Bell': {
+    outerBg:'#883032', card:'#fff7e4', text:'#000000', blackBody:true,
+    hl:'#d7b67e', hl2:'#b0c8df',
+    accent:'#21395b', accentText:'#ffffff',
+    muted:'#21395b',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Blue Carbon': {
+    outerBg:'#222f65', card:'#f9f6ec', text:'#000000', blackBody:true,
+    hl:'#a5b7e4', hl2:'#d9d3bc',
+    accent:'#18296b', accentText:'#ffffff',
+    muted:'#18296b',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Film Reel': {
+    outerBg:'#352d28', card:'#ffe8c8', text:'#000000', blackBody:true,
+    hl:'#d39c70', hl2:'#eed18e',
+    accent:'#593524', accentText:'#ffffff',
+    muted:'#593524',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -3349,6 +3447,20 @@ const THEME_GROUP_OF = {
   'Space Age':'레트로',
   'Bakelite':'레트로',
   'Disco Fern':'레트로',
+  'Sugar Cube':'파스텔',
+  'Pink Lemon':'파스텔',
+  'Meringue':'파스텔',
+  'Soft Serve':'파스텔',
+  'Moon Milk':'파스텔',
+  'Spring Tide':'파스텔',
+  'Mint Candy':'파스텔',
+  'Sand Dollar':'내추럴',
+  'White Oak':'내추럴',
+  'Oyster':'내추럴',
+  'Station Wagon':'레트로',
+  'School Bell':'레트로',
+  'Blue Carbon':'레트로',
+  'Film Reel':'레트로',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
