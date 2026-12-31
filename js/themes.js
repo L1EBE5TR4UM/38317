@@ -3158,6 +3158,76 @@ const THEMES = {
     muted:'#53241c',
     title:'#e4eff7', subtitle:'#ffffff', char:'#e4eff7'
   },
+  'Sugar Sail': {
+    outerBg:'#f7dce7', card:'#fffbf6', text:'#302139',
+    hl:'#cdebf7', hl2:'#ffe4bc',
+    accent:'#a54161', accentText:'#ffffff',
+    muted:'#804057',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Milk Glass': {
+    outerBg:'#e4f4f1', card:'#ffffff', text:'#334447',
+    hl:'#c5e3dd', hl2:'#d9ddeb',
+    accent:'#46666e', accentText:'#ffffff',
+    muted:'#46666e',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Lemon Lace': {
+    outerBg:'#fcecae', card:'#fffef6', text:'#453832',
+    hl:'#e6d9ff', hl2:'#fbd9c9',
+    accent:'#946227', accentText:'#ffffff',
+    muted:'#795719',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Pumice': {
+    outerBg:'#bdbbb9', card:'#fffdfb', text:'#312e30',
+    hl:'#dad8d6', hl2:'#e8dfe2',
+    accent:'#514a51', accentText:'#ffffff',
+    muted:'#514a51',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Starfruit': {
+    outerBg:'#ffd500', card:'#fffffa', text:'#352b09',
+    hl:'#ffec71', hl2:'#ffb295',
+    accent:'#1f1f1f', accentText:'#ffffff',
+    muted:'#614508',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'After Hours': {
+    outerBg:'#090911', card:'#17171c', text:'#fafafa',
+    hl:'#333456', hl2:'#502c3d',
+    accent:'#ffaac2', accentText:'#000000',
+    muted:'#cbbacb',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Typewriter': {
+    outerBg:'#343830', card:'#f6edcf', text:'#292d23',
+    hl:'#c5ceae', hl2:'#e3ca9d',
+    accent:'#a32d23', accentText:'#ffffff',
+    muted:'#534936',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Space Age': {
+    outerBg:'#8cacc5', card:'#f7f4ea', text:'#162b49',
+    hl:'#aaceee', hl2:'#ffbd91',
+    accent:'#dc4114', accentText:'#000000',
+    muted:'#274866',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Bakelite': {
+    outerBg:'#14544f', card:'#f6daa2', text:'#35280f',
+    hl:'#e2b96b', hl2:'#95c6a8',
+    accent:'#72321c', accentText:'#ffffff',
+    muted:'#623222',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Disco Fern': {
+    outerBg:'#56724c', card:'#fff1cc', text:'#343519',
+    hl:'#b4c86e', hl2:'#f8ad59',
+    accent:'#873c1b', accentText:'#ffffff',
+    muted:'#68401e',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -3269,6 +3339,16 @@ const THEME_GROUP_OF = {
   Aubergine:'비비드',
   Mulberry:'비비드',
   Porcini:'비비드',
+  'Sugar Sail':'파스텔',
+  'Milk Glass':'파스텔',
+  'Lemon Lace':'파스텔',
+  'Pumice':'내추럴',
+  'Starfruit':'비비드',
+  'After Hours':'다크',
+  'Typewriter':'레트로',
+  'Space Age':'레트로',
+  'Bakelite':'레트로',
+  'Disco Fern':'레트로',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
