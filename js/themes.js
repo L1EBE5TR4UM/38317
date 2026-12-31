@@ -3368,6 +3368,111 @@ const THEMES = {
     muted:'#cfcbd0',
     title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
   },
+  'Enamel': {
+    outerBg:'#205651', card:'#fbf7eb', text:'#000000', blackBody:true,
+    hl:'#a5ddd4', hl2:'#d0ede9',
+    accent:'#8d321c', accentText:'#ffffff',
+    muted:'#8d321c',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Sashiko': {
+    outerBg:'#263f5b', card:'#f4f0e4', text:'#000000', blackBody:true,
+    hl:'#9eb9cc', hl2:'#cddbe4',
+    accent:'#943827', accentText:'#ffffff',
+    muted:'#943827',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Lacquer': {
+    outerBg:'#740b15', card:'#fff1d5', text:'#000000', blackBody:true,
+    hl:'#ff9178', hl2:'#ffc6b9',
+    accent:'#201316', accentText:'#ffffff',
+    muted:'#201316',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Foundry': {
+    outerBg:'#221918', card:'#372822', text:'#fffaf5',
+    hl:'#694225', hl2:'#4a382a',
+    accent:'#ffb290', accentText:'#000000',
+    muted:'#cfcbd0',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Platform': {
+    outerBg:'#0b1421', card:'#212e3c', text:'#fffaf5',
+    hl:'#245066', hl2:'#293e49',
+    accent:'#ffc34a', accentText:'#000000',
+    muted:'#cfcbd0',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Jazz Cellar': {
+    outerBg:'#1e1210', card:'#331c16', text:'#fffaf5',
+    hl:'#574129', hl2:'#42372c',
+    accent:'#87e8c5', accentText:'#000000',
+    muted:'#cfcbd0',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Salt Flat': {
+    outerBg:'#c6b6ab', card:'#f1eded', text:'#000000', blackBody:true,
+    hl:'#9cd3ce', hl2:'#cce8e6',
+    accent:'#604642', accentText:'#ffffff',
+    muted:'#604642',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Mistbow': {
+    outerBg:'#b1d9d6', card:'#fff1ed', text:'#000000', blackBody:true,
+    hl:'#ccb7ef', hl2:'#e4daf7',
+    accent:'#245853', accentText:'#ffffff',
+    muted:'#245853',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Ferry': {
+    outerBg:'#12557c', card:'#fff2cf', text:'#000000', blackBody:true,
+    hl:'#8fc9ed', hl2:'#c5e3f6',
+    accent:'#a9341f', accentText:'#ffffff',
+    muted:'#a9341f',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Dry Dock': {
+    outerBg:'#183c43', card:'#f0eee0', text:'#000000', blackBody:true,
+    hl:'#84bdc5', hl2:'#bfdde1',
+    accent:'#8e3920', accentText:'#ffffff',
+    muted:'#8e3920',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Oar': {
+    outerBg:'#64342c', card:'#ecd9c2', text:'#000000', blackBody:true,
+    hl:'#d89581', hl2:'#ebc8bd',
+    accent:'#124339', accentText:'#ffffff',
+    muted:'#124339',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Pennant': {
+    outerBg:'#951c29', card:'#fff5e8', text:'#000000', blackBody:true,
+    hl:'#ffc342', hl2:'#ffe09d',
+    accent:'#002c4c', accentText:'#ffffff',
+    muted:'#002c4c',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Engine Room': {
+    outerBg:'#191612', card:'#302820', text:'#fffaf5',
+    hl:'#80441b', hl2:'#553925',
+    accent:'#98daf0', accentText:'#000000',
+    muted:'#cfcbd0',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Bookplate': {
+    outerBg:'#341e24', card:'#f6e6cb', text:'#000000', blackBody:true,
+    hl:'#d79d92', hl2:'#eaccc6',
+    accent:'#50182e', accentText:'#ffffff',
+    muted:'#50182e',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Galley': {
+    outerBg:'#533a27', card:'#e5d8c3', text:'#000000', blackBody:true,
+    hl:'#c6a186', hl2:'#e1cec0',
+    accent:'#334238', accentText:'#ffffff',
+    muted:'#334238',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -3509,6 +3614,21 @@ const THEME_GROUP_OF = {
   'Mustard Tin':'레트로',
   'Darkroom':'다크',
   'Dust Storm':'다크',
+  'Enamel':'내추럴',
+  'Sashiko':'내추럴',
+  'Lacquer':'비비드',
+  'Foundry':'다크',
+  'Platform':'다크',
+  'Jazz Cellar':'다크',
+  'Salt Flat':'내추럴',
+  'Mistbow':'파스텔',
+  'Ferry':'레트로',
+  'Dry Dock':'내추럴',
+  'Oar':'내추럴',
+  'Pennant':'비비드',
+  'Engine Room':'다크',
+  'Bookplate':'내추럴',
+  'Galley':'내추럴',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
