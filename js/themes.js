@@ -3158,6 +3158,174 @@ const THEMES = {
     muted:'#53241c',
     title:'#e4eff7', subtitle:'#ffffff', char:'#e4eff7'
   },
+  'Sugar Sail': {
+    outerBg:'#f7dce7', card:'#fffbf6', text:'#302139',
+    hl:'#cdebf7', hl2:'#ffe4bc',
+    accent:'#a54161', accentText:'#ffffff',
+    muted:'#804057',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Milk Glass': {
+    outerBg:'#e4f4f1', card:'#ffffff', text:'#334447',
+    hl:'#c5e3dd', hl2:'#d9ddeb',
+    accent:'#46666e', accentText:'#ffffff',
+    muted:'#46666e',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Lemon Lace': {
+    outerBg:'#fcecae', card:'#fffef6', text:'#453832',
+    hl:'#e6d9ff', hl2:'#fbd9c9',
+    accent:'#946227', accentText:'#ffffff',
+    muted:'#795719',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Pumice': {
+    outerBg:'#bdbbb9', card:'#fffdfb', text:'#312e30',
+    hl:'#dad8d6', hl2:'#e8dfe2',
+    accent:'#514a51', accentText:'#ffffff',
+    muted:'#514a51',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Starfruit': {
+    outerBg:'#ffd500', card:'#fffffa', text:'#352b09',
+    hl:'#ffec71', hl2:'#ffb295',
+    accent:'#1f1f1f', accentText:'#ffffff',
+    muted:'#614508',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'After Hours': {
+    outerBg:'#090911', card:'#17171c', text:'#fafafa',
+    hl:'#333456', hl2:'#502c3d',
+    accent:'#ffaac2', accentText:'#000000',
+    muted:'#cbbacb',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Typewriter': {
+    outerBg:'#343830', card:'#f6edcf', text:'#292d23',
+    hl:'#c5ceae', hl2:'#e3ca9d',
+    accent:'#a32d23', accentText:'#ffffff',
+    muted:'#534936',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Space Age': {
+    outerBg:'#8cacc5', card:'#f7f4ea', text:'#162b49',
+    hl:'#aaceee', hl2:'#ffbd91',
+    accent:'#dc4114', accentText:'#000000',
+    muted:'#274866',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Bakelite': {
+    outerBg:'#14544f', card:'#f6daa2', text:'#35280f',
+    hl:'#e2b96b', hl2:'#95c6a8',
+    accent:'#72321c', accentText:'#ffffff',
+    muted:'#623222',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Disco Fern': {
+    outerBg:'#56724c', card:'#fff1cc', text:'#343519',
+    hl:'#b4c86e', hl2:'#f8ad59',
+    accent:'#873c1b', accentText:'#ffffff',
+    muted:'#68401e',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Sugar Cube': {
+    outerBg:'#ffe8f6', card:'#fffefe', text:'#000000', blackBody:true,
+    hl:'#c1baff', hl2:'#b3f4de',
+    accent:'#4d3167', accentText:'#ffffff',
+    muted:'#4d3167',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Pink Lemon': {
+    outerBg:'#fbd1df', card:'#fffdf1', text:'#000000', blackBody:true,
+    hl:'#ffe689', hl2:'#f9dfef',
+    accent:'#b83558', accentText:'#ffffff',
+    muted:'#b83558',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Meringue': {
+    outerBg:'#fff2ad', card:'#fffcf9', text:'#000000', blackBody:true,
+    hl:'#ffc5be', hl2:'#ffe5ac',
+    accent:'#854947', accentText:'#ffffff',
+    muted:'#854947',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Soft Serve': {
+    outerBg:'#e1f4fc', card:'#fff8fa', text:'#000000', blackBody:true,
+    hl:'#f3d0da', hl2:'#f4e5ac',
+    accent:'#175779', accentText:'#ffffff',
+    muted:'#175779',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Moon Milk': {
+    outerBg:'#dedeee', card:'#fefeff', text:'#000000', blackBody:true,
+    hl:'#d4ceea', hl2:'#f8ebbe',
+    accent:'#393565', accentText:'#ffffff',
+    muted:'#393565',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Spring Tide': {
+    outerBg:'#c8d6f4', card:'#f4fcff', text:'#000000', blackBody:true,
+    hl:'#a8e6dd', hl2:'#d5d3fd',
+    accent:'#364394', accentText:'#ffffff',
+    muted:'#364394',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Mint Candy': {
+    outerBg:'#a9f1e1', card:'#f4fffd', text:'#000000', blackBody:true,
+    hl:'#c3f6cd', hl2:'#c7daff',
+    accent:'#086055', accentText:'#ffffff',
+    muted:'#086055',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Sand Dollar': {
+    outerBg:'#e4cbb5', card:'#fffcf7', text:'#000000', blackBody:true,
+    hl:'#d6beb4', hl2:'#f2dbc0',
+    accent:'#6a433f', accentText:'#ffffff',
+    muted:'#6a433f',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'White Oak': {
+    outerBg:'#b59669', card:'#fff9e8', text:'#000000', blackBody:true,
+    hl:'#e6ca94', hl2:'#e0dbbf',
+    accent:'#624328', accentText:'#ffffff',
+    muted:'#624328',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Oyster': {
+    outerBg:'#c8c1b5', card:'#fbfaf2', text:'#000000', blackBody:true,
+    hl:'#d3cbbc', hl2:'#e4d3ce',
+    accent:'#363832', accentText:'#ffffff',
+    muted:'#363832',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Station Wagon': {
+    outerBg:'#477678', card:'#fff4d9', text:'#000000', blackBody:true,
+    hl:'#9cd2c7', hl2:'#ffb170',
+    accent:'#a12d17', accentText:'#ffffff',
+    muted:'#a12d17',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'School Bell': {
+    outerBg:'#883032', card:'#fff7e4', text:'#000000', blackBody:true,
+    hl:'#d7b67e', hl2:'#b0c8df',
+    accent:'#21395b', accentText:'#ffffff',
+    muted:'#21395b',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Blue Carbon': {
+    outerBg:'#222f65', card:'#f9f6ec', text:'#000000', blackBody:true,
+    hl:'#a5b7e4', hl2:'#d9d3bc',
+    accent:'#18296b', accentText:'#ffffff',
+    muted:'#18296b',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Film Reel': {
+    outerBg:'#352d28', card:'#ffe8c8', text:'#000000', blackBody:true,
+    hl:'#d39c70', hl2:'#eed18e',
+    accent:'#593524', accentText:'#ffffff',
+    muted:'#593524',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -3269,6 +3437,30 @@ const THEME_GROUP_OF = {
   Aubergine:'비비드',
   Mulberry:'비비드',
   Porcini:'비비드',
+  'Sugar Sail':'파스텔',
+  'Milk Glass':'파스텔',
+  'Lemon Lace':'파스텔',
+  'Pumice':'내추럴',
+  'Starfruit':'비비드',
+  'After Hours':'다크',
+  'Typewriter':'레트로',
+  'Space Age':'레트로',
+  'Bakelite':'레트로',
+  'Disco Fern':'레트로',
+  'Sugar Cube':'파스텔',
+  'Pink Lemon':'파스텔',
+  'Meringue':'파스텔',
+  'Soft Serve':'파스텔',
+  'Moon Milk':'파스텔',
+  'Spring Tide':'파스텔',
+  'Mint Candy':'파스텔',
+  'Sand Dollar':'내추럴',
+  'White Oak':'내추럴',
+  'Oyster':'내추럴',
+  'Station Wagon':'레트로',
+  'School Bell':'레트로',
+  'Blue Carbon':'레트로',
+  'Film Reel':'레트로',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {

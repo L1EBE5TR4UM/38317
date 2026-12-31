@@ -46,8 +46,12 @@ function processInline(text, v, plainQuotes){
 }
 
 function buildHTML(){
-  const v = state.themeVars;
   const T = state.type; // 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
+  const colors = state.themeVars;
+  const blackBody = THEMES[state.theme]?.blackBody && colors.text === '#000000';
+  // 인물 소개와 레터 로그는 본문 카드 없이 바깥 배경에 바로 글을 올립니다.
+  const useCard = blackBody && (T === 'E' || T === 'F') && contrastRatio(colors.outerBg, colors.text) < 4.5;
+  const v = useCard ? { ...colors, outerBg: colors.card } : colors;
   const blockInk = readableInk(v.hl, v.text);
 
   const title     = $('f-title').value || '';
@@ -112,18 +116,19 @@ function buildHTML(){
     const messageHTML = message ? processInline(message, v, quoteMode) : '';
 
     const isSent = (kind === 'sent');
-    const bubbleBg     = isSent ? '#007aff' : '#e5e5ea';
-    const bubbleColor  = isSent ? '#ffffff' : '#000000';
+    const bubbleBg = blackBody ? (isSent ? v.hl : v.hl2) : (isSent ? '#007aff' : '#e5e5ea');
+    const bubbleColor = isSent && !blackBody ? '#ffffff' : '#000000';
+    const metaColor = blackBody ? v.text : '#888';
     const tailRadius   = isSent
       ? 'border-bottom-right-radius: 0'
       : 'border-bottom-left-radius: 0';
 
     const msgFont = "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif";
     return `<div style="margin-bottom: 15px; text-align: center; font-family: ${msgFont};">
-<div style="font-size: 10.5px; color: #888; margin-bottom: 5px; font-family: ${msgFont};">${escapeHtml(time)}</div>
+<div style="font-size: 10.5px; color: ${metaColor}; margin-bottom: 5px; font-family: ${msgFont};">${escapeHtml(time)}</div>
 <div style="display: inline-block; max-width: 85%; text-align: center; font-family: ${msgFont};">
 <div style="display: inline-block; padding: 10px 15px; border-radius: 18px; ${tailRadius}; font-size: 14px; background: ${bubbleBg}; color: ${bubbleColor}; word-break: break-word; text-align: justify; font-family: ${msgFont};">${messageHTML}</div>
-<div style="font-size: 10.5px; color: #888; margin-top: 4px; text-align: center; font-family: ${msgFont};">${escapeHtml(name)}</div>
+<div style="font-size: 10.5px; color: ${metaColor}; margin-top: 4px; text-align: center; font-family: ${msgFont};">${escapeHtml(name)}</div>
 </div>
 </div>`;
   }
@@ -131,9 +136,8 @@ function buildHTML(){
   const raw = $('f-body').value || '';
   const blocks = raw.split(/\n{2,}/);
 
-  // F TYPE: 대사·속마음을 박스 대신 글자색으로 (바탕 = 바깥 배경색)
-  const fQuote = (T === 'F') ? fQuoteInks(v) : null;
-  const quoteMode = (T === 'E') ? true : fQuote;
+  // 레터 로그는 대사·속마음에 별도 글자색을 쓰되 검정 본문 테마는 본문색을 유지합니다.
+  const quoteMode = T === 'F' && !blackBody ? fQuoteInks(v) : T === 'E' || T === 'F';
 
   let pStyle, spacer;
   if (T === 'F'){
