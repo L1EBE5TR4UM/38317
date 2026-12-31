@@ -3326,6 +3326,48 @@ const THEMES = {
     muted:'#593524',
     title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
   },
+  'Guava Silk': {
+    outerBg:'#ffc6ac', card:'#fff9f3', text:'#000000', blackBody:true,
+    hl:'#ffbfd1', hl2:'#c4ebdf',
+    accent:'#963153', accentText:'#ffffff',
+    muted:'#963153',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Salt Marsh': {
+    outerBg:'#8fa79c', card:'#f3f6ea', text:'#000000', blackBody:true,
+    hl:'#b4d1c3', hl2:'#e6ccab',
+    accent:'#60402b', accentText:'#ffffff',
+    muted:'#60402b',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Hi Fi': {
+    outerBg:'#293d46', card:'#f3e6cb', text:'#000000', blackBody:true,
+    hl:'#eca36b', hl2:'#a8c2bd',
+    accent:'#8c3517', accentText:'#ffffff',
+    muted:'#8c3517',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Mustard Tin': {
+    outerBg:'#db9c32', card:'#fff2ce', text:'#000000', blackBody:true,
+    hl:'#a3c6a2', hl2:'#f5bc84',
+    accent:'#652524', accentText:'#ffffff',
+    muted:'#652524',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Darkroom': {
+    outerBg:'#0e0d0d', card:'#201d20', text:'#fffaf5',
+    hl:'#722231', hl2:'#423838',
+    accent:'#ff6972', accentText:'#000000',
+    muted:'#cfcbd0',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
+  'Dust Storm': {
+    outerBg:'#211c19', card:'#352e29', text:'#fffaf5',
+    hl:'#69472c', hl2:'#344e62',
+    accent:'#ffd373', accentText:'#000000',
+    muted:'#cfcbd0',
+    title:'#ffffff', subtitle:'#ffffff', char:'#ffffff'
+  },
 };
 /* 테마 선택 메뉴의 분위기 묶음 (‘전체’는 위 THEMES 순서 그대로) */
 const THEME_GROUPS = ['파스텔','내추럴','비비드','다크','레트로'];
@@ -3461,6 +3503,12 @@ const THEME_GROUP_OF = {
   'School Bell':'레트로',
   'Blue Carbon':'레트로',
   'Film Reel':'레트로',
+  'Guava Silk':'파스텔',
+  'Salt Marsh':'내추럴',
+  'Hi Fi':'레트로',
+  'Mustard Tin':'레트로',
+  'Darkroom':'다크',
+  'Dust Storm':'다크',
 };
 /* 이름을 바꾼 테마: 예전 이름 → 지금 이름. 저장된 프리셋·즐겨찾기를 불러올 때 새 이름으로 옮김 (지우지 말 것) */
 const THEME_RENAMED = {
