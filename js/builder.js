@@ -45,6 +45,35 @@ function processInline(text, v, plainQuotes){
   return h;
 }
 
+// 한 줄짜리 리스 기록만 인식한다. 필드가 빠진 줄은 본문으로 남긴다.
+function renderLogCard(line){
+  const record = line.trim().match(/^[\[［【]([^\n\[\]［］【】]+)[\]］】]$/);
+  if (!record) return '';
+  const [label, ...fields] = record[1].replace(/\\\|/g, '|').split(/[|｜│∣]/).map(s=>s.trim());
+  const key = label.replace(/[\s:：]/g, '').toUpperCase();
+  const mission = /^(OP|OPERATION|MISSION|오피|미션|(?:작전|임무)(?:명|지령|브리핑)?)$/.test(key);
+  if (!mission && !/^(QA|Q&A|문답|질의응답|질문과답변|질문및답변)$/.test(key)) return '';
+  if (fields.length !== (mission ? 5 : 2) || fields.some(s=>!s)) return '';
+
+  const values = fields.map(escapeHtml);
+  const font = "Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  if (mission) return `<div style="box-sizing:border-box;width:260px!important;max-width:100%!important;margin:18px auto;padding:14px 12px 10px;border-radius:32px;background:#060708;border:1px solid #343638;color:#fafafb;text-align:left;font:500 12.5px/1.45 ${font};letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere">
+<div style="display:flex;align-items:center;padding:0 5px 9px;font-size:11px;font-weight:700;letter-spacing:.04em"><span style="color:#57f3c2;font:22px/1 Arial;margin-right:6px">◎</span> ACCORD <span style="margin-left:auto;color:#57f3c2;font:600 10px/1.4 ${font}!important;letter-spacing:0">● 보안 수신</span></div>
+<div style="padding:0 5px 8px"><div style="font-size:10px;color:#9ca5b1;margin-bottom:3px">작전명</div><div style="font-size:21px;font-weight:750;line-height:1.2;letter-spacing:-.04em">${values[0]}</div></div>
+<div style="background:#1c1d20;border-radius:14px;padding:8px 11px;margin:5px 0;color:#fafafb"><div style="font-size:10px;font-weight:600;color:#9ca5b1;margin-bottom:3px">배치 구역</div>${values[1]}</div>
+<div style="background:#1c1d20;border-radius:14px;padding:8px 11px;margin:5px 0;color:#fafafb"><div style="font-size:10px;font-weight:600;color:#65d9ff;margin-bottom:3px">작전 목표</div>${values[2]}</div>
+<div style="background:#2b2115;border-radius:14px;padding:8px 11px;margin:5px 0;color:#ffe5c0"><div style="font-size:10px;font-weight:600;color:#ffb451;margin-bottom:3px">특이 사항</div>${values[3]}</div>
+<div style="background:#1c1d20;border-radius:14px;padding:8px 11px;margin:5px 0;color:#fafafb"><div style="font-size:10px;font-weight:600;color:#9ca5b1;margin-bottom:3px">담당 실무관</div>${values[4]}</div>
+<div style="padding-top:5px;text-align:center;color:#979da6;font-size:9px;letter-spacing:.12em">DGFO · GENEVA HQ</div>
+<div style="width:36px;height:3px;border-radius:3px;background:#666b73;margin:7px auto 0"></div>
+</div>`;
+  return `<div style="box-sizing:border-box;margin:24px 0 8px;padding:19px 20px 21px;background:#1b2029;border:1px solid #343c49;border-left:3px solid #b9a47d;border-radius:3px;color:#edf0f5;font:400 14px/1.8 ${font};text-align:left;word-break:keep-all;overflow-wrap:anywhere">
+<div style="margin-bottom:17px;color:#b9a47d;font:600 10px/1.4 'Courier New',monospace;letter-spacing:2.2px">ACCORD / INTERMISSION</div>
+<div style="padding:0 0 13px 30px;margin-bottom:14px;border-bottom:1px solid #343c49;color:#b5bdcb;font-size:13px;line-height:1.7"><span style="display:inline-block;width:30px;margin-left:-30px;color:#b9a47d;font:italic bold 16px/1.4 Georgia,serif">Q.</span>${values[0]}</div>
+<div style="padding-left:30px"><span style="display:inline-block;width:30px;margin-left:-30px;color:#b9a47d;font:italic bold 16px/1.4 Georgia,serif">A.</span><span style="display:inline-block;margin-right:10px;padding:2px 7px;background:#303846;border-radius:2px;color:#cbd3df;font:600 11px/1.6 ${font}!important;vertical-align:1px;letter-spacing:.3px">라인하르트</span>${values[1]}</div>
+</div>`;
+}
+
 function buildHTML(){
   const T = state.type; // 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
   const colors = state.themeVars;
@@ -134,7 +163,22 @@ function buildHTML(){
   }
 
   const raw = $('f-body').value || '';
-  const blocks = raw.split(/\n{2,}/);
+  const blocks = raw.replace(/\r\n?/g, '\n').split(/\n{2,}/).flatMap(block=>{
+    const parts = [];
+    let lines = [];
+    for (const line of block.split('\n')){
+      const card = renderLogCard(line);
+      if (!card){
+        lines.push(line);
+        continue;
+      }
+      if (lines.length) parts.push(lines.join('\n'));
+      parts.push({card});
+      lines = [];
+    }
+    if (lines.length) parts.push(lines.join('\n'));
+    return parts;
+  });
 
   // 레터 로그는 대사·속마음에 별도 글자색을 쓰되 검정 본문 테마는 본문색을 유지합니다.
   const quoteMode = T === 'F' && !blackBody ? fQuoteInks(v) : T === 'E' || T === 'F';
@@ -155,6 +199,7 @@ function buildHTML(){
   const doubleRe = /^\[\[([\s\S]+?)\]\]$/;
 
   const paragraphHTMLs = blocks.map(b=>{
+    if (b.card) return b.card;
     const trimmed = b.trim();
     if (!trimmed) return '';
     const triple = trimmed.match(tripleRe);
